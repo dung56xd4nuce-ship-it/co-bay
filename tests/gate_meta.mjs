@@ -40,29 +40,33 @@ for(const [dn,dev] of [...DEVICES, PORTRAIT[1]]){ console.log(dn);
   ok(await T.ev(()=>save.gen.slot2===1&&save.gen.on.rome.length===2&&/2\/2/.test(document.getElementById('genSlots').textContent)),'mở ô thứ 2 (400 xu): mang cả Trajan + Corbulo');
   // hiệu lực từng tài năng (lấy một tướng bất kỳ mang tài năng đó)
   const ef=await T.ev(()=>{ const hero=(k)=>BW_HEROES.find(h=>h.skill===k).id, mk=(gl)=>{ const w=new BigWar(3,{civ:'rome',seed:9,map:6}); w.genSetup(gl); return w; }, b0=mk([]), out={};
-    for(const D of BW_GENERALS){ const w=mk([{id:hero(D.id),lv:1}]); const a={owner:0,type:'spear',count:500,x:w.nodes[0].x,y:w.nodes[0].y}, n=w.nodes.find(n=>n.owner===0);
-      out[D.id]={spd:w.mvSpeed(a,w.mvProfile(a))/b0.mvSpeed(a,b0.mvProfile(a)), def:w.defMul(n)/b0.defMul(n), vis:w.visR/b0.visR, grow:w.L.grow/b0.L.grow, coin:(w._coinK||1), prof:w.mvProfile(a), prof0:b0.mvProfile(a)}; }
-    const w=mk([{id:hero('guide'),lv:3}]), a={owner:0,type:'spear',count:500,x:0,y:0}; out.guide3=w.mvProfile(a);
-    const w2=mk(BW_HEROES.filter(h=>h.skill==='guide').slice(0,2).map(h=>({id:h.id,lv:1}))); out.guide2=w2.mvProfile(a);
+    /* (7.1) tài năng chỉ có hiệu lực nơi tướng đang chỉ huy: giao tướng cho đạo quân a (Thủ thành: cứ điểm n) rồi đo */
+    const vr=(w,o)=>{ w._updateVision(); const v=w._viewers.find(q=>q.x===o.x&&q.y===o.y); return v? v.r : 0; };
+    for(const D of BW_GENERALS){ const w=mk([{id:hero(D.id),lv:1}]); const n=w.nodes.find(n=>n.owner===0), a={owner:0,type:'spear',count:500,x:n.x+400,y:n.y+300}, a0=Object.assign({},a); w.armies.push(a); b0.armies.push(a0);
+      w.genAssign(w.gens[0], D.id==='warden'? n : a);
+      out[D.id]={spd:w.mvSpeed(a,w.mvProfile(a))/b0.mvSpeed(a0,b0.mvProfile(a0)), def:w.defMul(n)/b0.defMul(b0.nodes[n.id]), vis:vr(w,a)/vr(b0,a0), grow:w.L.grow/b0.L.grow, coin:(w._coinK||1), prof:w.mvProfile(a), prof0:b0.mvProfile(a0), other:w.mvSpeed(a0,w.mvProfile(a0))/b0.mvSpeed(a0,b0.mvProfile(a0))}; }
+    const w=mk([{id:hero('guide'),lv:3}]), a={owner:0,type:'spear',count:500,x:0,y:0}; w.armies.push(a); out.guide0=w.mvProfile(a); w.genAssign(w.gens[0],a); out.guide3=w.mvProfile(a);
+    const w2=mk(BW_HEROES.filter(h=>h.skill==='guide').slice(0,2).map(h=>({id:h.id,lv:1}))); w2.armies.push(a); w2.genAssign(w2.gens[0],a); w2.genAssign(w2.gens[1],a); out.guide2=w2.mvProfile(a);
     const p2=new BigWar(3,{civ:'rome',seed:9,map:6,p2p:true}); p2.genSetup([{id:'rome.trajan',lv:5}]); out.p2p=p2.gens.length; return out; });
   const n=(a,b2)=>Math.abs(a-b2)<0.005;
-  ok(n(ef.rider.spd,1.06)&&n(ef.warden.def,1.08)&&n(ef.ranger.vis,1.15)&&n(ef.recruiter.grow,1.08)&&n(ef.treasurer.coin,1.15),'tài năng có hiệu lực: March +6% · Defence +8% · Sight +15% · Recruiting +8% · Treasury +15% xu');
-  ok(/f/.test(ef.guide.prof)&&ef.guide.prof!==ef.guide.prof0&&/fm/.test(ef.guide3)&&!/m/.test(ef.guide2),`Pathfinder: cấp 1 đi rừng, cấp 3 cả núi; hai tướng cấp 1 không cộng thành cấp 3`);
+  ok(n(ef.rider.spd,1.10)&&n(ef.rider.other,1)&&n(ef.warden.def,1.15)&&n(ef.ranger.vis,1.35)&&n(ef.recruiter.grow,1.08)&&n(ef.treasurer.coin,1.15),`(7.1) tài năng có hiệu lực ĐÚNG NƠI tướng chỉ huy: March +10% cho đạo ông cầm (đạo khác ×${ef.rider.other.toFixed(2)}) · Defence +15% cứ điểm ông giữ · Sight +35% quanh ông · Recruiting +8% · Treasury +15% toàn cõi`);
+  ok(/f/.test(ef.guide.prof)&&ef.guide.prof!==ef.guide.prof0&&!/f/.test(ef.guide0)&&/fm/.test(ef.guide3)&&!/m/.test(ef.guide2),`Pathfinder: cấp 1 đi rừng, cấp 3 cả núi; hai tướng cấp 1 không cộng thành cấp 3`);
   ok(ef.p2p===0,'P2P: tướng không vào trận (hai người ngang nhau)');
-  const lv=await T.ev(()=>[1,2,3,4,5].map(l=>BW_GEN_BY.vanguard.val(l)).map(v=>Math.round(v*100)).join(',')); ok(lv==='5,7,9,11,13','tướng Attack mạnh dần theo cấp: +5% → +13% sát thương');
+  const lv=await T.ev(()=>[1,2,3,4,5].map(l=>BW_GEN_BY.vanguard.val(l)).map(v=>Math.round(v*100)).join(',')); ok(lv==='10,13,16,19,22','tướng Attack mạnh dần theo cấp: +10% → +22% sát thương cho đạo quân ông cầm');
   // chơi nước khác: tướng Rome không đi theo
   await menu(T); await T.ev(()=>{ G.bwCfg={civ:'japan'}; startBigWar(3); __ltm.bw.skipIntro&&__ltm.bw.skipIntro(); }); await p.waitForTimeout(500);
   ok(await T.ev(()=>__ltm.bw.gens.length===0),'chơi Nhật Bản: tướng của Rome không ra trận');
   // vào trận thật với Rome
   await menu(T); await T.ev(()=>{ G.bwCfg={civ:'rome'}; startBigWar(3); __ltm.bw.skipIntro&&__ltm.bw.skipIntro(); }); await p.waitForTimeout(600);
   s=await T.ev(()=>({g:__ltm.bw.gens.map(x=>x.id).join(), notes:(__ltm.bw.notes||[]).map(x=>x.text||x.s||'').join(' | ')}));
-  ok(s.g==='rome.trajan,rome.domitius-corbulo'&&/Trajan \(Lv 1\).*Domitius Corbulo \(Lv 1\) ride with you/.test(s.notes),'chơi Rome: Trajan + Corbulo đi cùng, có dòng "… ride with you"');
-  const heal=await T.ev(()=>{ const bw=__ltm.bw; const a={owner:0,type:'spear',count:1000,x:300,y:700,food:100,done:false}; const e={owner:1,type:'spear',count:0,x:300,y:700,food:0,done:false}; bw.armies.push(a,e);
+  ok(s.g==='rome.trajan,rome.domitius-corbulo'&&/Trajan & Domitius Corbulo wait at your capital — tap a portrait/.test(s.notes),'chơi Rome: Trajan + Corbulo vào trận, đóng ở kinh đô, có dòng hướng dẫn giao quân');
+  const heal=await T.ev(()=>{ const bw=__ltm.bw; const a={owner:0,type:'spear',count:1000,x:300,y:700,food:100,done:false}; const e={owner:1,type:'spear',count:0,x:300,y:700,food:0,done:false}; bw.armies.push(a,e); bw.genAssign(bw.gens[1],a);
     const b2={A:{fid:0,mul:1,es:[{kind:'army',ref:a}]},B:{fid:1,mul:1,es:[{kind:'army',ref:e}]},lostP:400,kind:'field',nodeId:-1,x:300,y:700,ter:'plain',id:777};
     try{ bw.bEnd(b2,b2.A,b2.B); }catch(err){ return 'err '+err.message; } return Math.round(a.count); });
-  ok(heal===1040,`Corbulo (Field medic): thắng trận mất 400 quân → cứu lại ${typeof heal==='number'? heal-1000 : heal} (10%)`);
-  const atk=await T.ev(()=>{ const bw=__ltm.bw, a={owner:0,type:'spear',count:800,x:900,y:700,food:100}, e={owner:1,type:'spear',count:800,x:910,y:700,food:100}; bw.armies.push(a,e); const b2=bw.startBattle(900,700,'plain',-1,{fid:0,e:{kind:'army',ref:a}},{fid:1,e:{kind:'army',ref:e}},1); return b2? b2.A.mul : null; });
-  ok(atk!=null&&Math.abs(atk-1.05)<1e-6,`Trajan (Attack): phe ta vào trận với sức đánh ×${atk}`);
+  ok(heal===1060,`Corbulo (Field medic) cầm đạo quân thắng trận mất 400 quân → cứu lại ${typeof heal==='number'? heal-1000 : heal} (15%)`);
+  const atk=await T.ev(()=>{ const bw=__ltm.bw, mk=(x)=>({owner:0,type:'spear',count:800,x,y:700,food:100}), a=mk(900), a2=mk(1500), e={owner:1,type:'spear',count:800,x:910,y:700,food:100}, e2={owner:1,type:'spear',count:800,x:1510,y:700,food:100}; bw.armies.push(a,e,a2,e2); bw.gens[0].cd=0; bw.genAssign(bw.gens[0],a);
+    const b2=bw.startBattle(900,700,'plain',-1,{fid:0,e:{kind:'army',ref:a}},{fid:1,e:{kind:'army',ref:e}},1), b3=bw.startBattle(1500,700,'plain',-1,{fid:0,e:{kind:'army',ref:a2}},{fid:1,e:{kind:'army',ref:e2}},1); return b2&&b3? [b2.A.mul,b3.A.mul] : null; });
+  ok(atk&&Math.abs(atk[0]-1.10)<1e-6&&Math.abs(atk[1]-1)<1e-6,`Trajan (Attack) cầm một đạo: trận của đạo đó ×${atk&&atk[0]}, trận đạo khác ×${atk&&atk[1]}`);
   await fin(T,true,400);
   s=await T.ev(()=>({own:save.gen.own}));
   ok(s.own['rome.trajan']===3&&s.own['rome.domitius-corbulo']===3,'thắng trận: mỗi tướng +3 kinh nghiệm');

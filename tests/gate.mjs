@@ -38,6 +38,7 @@ const LIST=[
   ['thống kê quân số góc dưới + xu còn 15% (như người chơi)','gate_stat.mjs','exit',600],
   ['sau phá đảo: ∞ ải vô tận · ★ Thăng Thiên · 📜 Sử ký (như người chơi)','gate_endgame.mjs','exit',700],
   ['tướng lĩnh · thử thách ngày/tuần · thành tựu (như người chơi)','gate_meta.mjs','exit',700],
+  ['tướng cầm quân · thẻ quốc gia (như người chơi)','gate_cmd.mjs','exit',560],
   ['5 món quân nhu mới · túi 5 ô (như người chơi)','gate_supply2.mjs','exit',500],
   ['gom quân · quét vùng · gộp đạo (như người chơi)','gate_command.mjs','exit',600],
   ['bộ art được dùng hết','gate_art.mjs','exit',300],

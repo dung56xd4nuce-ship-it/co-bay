@@ -209,6 +209,7 @@ img.aic{width:1.2em;height:1.2em;vertical-align:-0.22em;object-fit:contain}
 #civStage .btn.dif{width:auto;padding:0 10px;font-size:13px;opacity:.55;filter:grayscale(.6)}#civStage .btn.dif.on{opacity:1;filter:none;background:linear-gradient(#c8f7c5,#4ade80);box-shadow:0 0 0 3px rgba(255,255,255,.75)}
 #lan .lanseat{min-width:0} #lan .lanseat b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #lan .lanseat span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #lan .lanlist{min-width:0} #lan .btn{max-width:100%;white-space:normal} #lanCiv{min-width:0}
 #lan .card{width:560px;max-width:calc(100vw - 16px - var(--safe-l,0px) - var(--safe-r,0px));box-sizing:border-box;overflow:auto;overflow-x:hidden;max-height:calc(100vh - 24px - var(--rot-h,0px) - var(--safe-t,0px) - var(--safe-b,0px));max-height:calc(100dvh - 24px - var(--rot-h,0px) - var(--safe-t,0px) - var(--safe-b,0px))}
+#bossPick .genpick{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:6px 12px;text-align:left;background:linear-gradient(#3a2d5c,#2a1f45);color:#ffe9c9;border:2px solid #ffd54a} #bossPick .gpimg{display:flex;flex:none} #bossPick .gpimg img{width:38px;height:38px;border-radius:50%;margin-right:-10px} #bossPick .gptxt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15} #bossPick .gptxt small{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #bossPick .gpgo{flex:none;font-weight:800;color:#ffd54a}
 #lan .bphead{display:flex;align-items:center;justify-content:space-between;gap:8px} #lan h2{font-size:20px;color:#ffd54a} #lanClose{flex:none}
 @media (orientation:landscape) and (max-height:520px){ #lan .card{width:760px;padding:10px 14px} #lan h2{font-size:17px} #lanClose{width:34px !important;height:34px !important;min-height:34px !important} #lan .lanlist{display:grid !important;grid-template-columns:1fr 1fr;gap:4px 6px} #lan .lanlist>*{padding-top:4px !important;padding-bottom:4px !important;min-height:0 !important;font-size:14px} #lan_lobby #lanBots{display:inline-flex;margin:6px 10px 0 0 !important} #lan_lobby #lanBots.hidden{display:none} #lan_lobby #lanStart{display:inline-block;width:auto !important;min-height:40px;padding:6px 16px;font-size:16px;vertical-align:middle} #lan_lobby #lanStart.hidden{display:none} #lan_lobby>div:last-child{display:inline-block;margin:6px 0 0 8px !important;vertical-align:middle} #lan_home{display:grid;grid-template-columns:1fr 1fr;gap:0 8px} #lan_home>p,#lan_home>.lanrow,#lan_home>#lanNo,#lan_home>#lanOld{grid-column:1/-1} #lan .note{margin:3px 0 5px !important;font-size:12px} }
 #lan .lanrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0} #lanName,#lanCode{flex:1 1 140px;min-width:0;font:700 16px system-ui;padding:9px 10px;border-radius:10px;border:2px solid #3a2a1c;background:#fff8ec;color:#2a1a12}
@@ -282,7 +283,7 @@ img.aic{width:1.2em;height:1.2em;vertical-align:-0.22em;object-fit:contain}
     <div class="coinbar"><span class="ic" data-art="ui:coin">🪙</span> <b class="xu">0</b> Meme Coins</div>
     <button class="btn achCorner" id="bAch" aria-label="Achievements">🏆<span id="achBadge" class="achbadge"></span></button>
     <button class="btn sndBtn sndCorner" id="bMSound" aria-label="Sound on/off"><span class="ic" data-art="ui:sound">🔊</span></button>
-    <div id="ver" style="position:absolute;right:calc(10px + var(--safe-r));bottom:calc(6px + var(--safe-b));font-size:12px;font-weight:700;opacity:.6;pointer-events:none">v7.0</div>
+    <div id="ver" style="position:absolute;right:calc(10px + var(--safe-r));bottom:calc(6px + var(--safe-b));font-size:12px;font-weight:700;opacity:.6;pointer-events:none">v7.1</div>
   </div>
   <div id="gear" class="screen hidden"><div class="card wide"><div class="fhead"><h2>🎒 Supplies</h2><div class="coinbar"><span class="ic" data-art="ui:coin">🪙</span> <b class="xu">0</b> Coins</div></div>
     <div class="civtabs armtabs"><button class="btn on" disabled>🎒 Supplies</button><button class="btn" id="bToForge"><span class="ic" data-art="ui:forge">⚒️</span> Forge</button><button class="btn" id="bToDecor">🏮 Decor</button><button class="btn" data-armtab="gens">🎖️ Generals</button></div>
@@ -295,7 +296,7 @@ img.aic{width:1.2em;height:1.2em;vertical-align:-0.22em;object-fit:contain}
     <div style="text-align:right;margin-top:8px"><button class="btn" data-back>← Back</button></div></div></div>
   <div id="gens" class="screen hidden"><div class="card wide"><div class="fhead"><h2>🎖️ Generals</h2><div class="coinbar"><span class="ic" data-art="ui:coin">🪙</span> <b class="xu">0</b> Coins</div></div>
     <div class="civtabs armtabs"><button class="btn" data-armtab="gear">🎒 Supplies</button><button class="btn" data-armtab="forge"><span class="ic" data-art="ui:forge">⚒️</span> Forge</button><button class="btn" data-armtab="decor">🏮 Decor</button><button class="btn on" data-armtab="gens" disabled>🎖️ Generals</button></div>
-    <p class="note" style="margin:2px 0 6px"><b>Real generals from history</b> for every civilization — they <b>ride only with their own</b>. Each has a talent; <b>win +3 XP</b>, lose +1, up to <b>level 5</b>.</p>
+    <p class="note" style="margin:2px 0 6px"><b>Real generals from history</b> for every civilization — they <b>ride only with their own</b>. In battle they wait at your capital: <b>tap a portrait (bottom left), then one of your armies or posts</b> to give him command — his talent works where he is. <b>Win +3 XP</b>, lose +1, up to <b>level 5</b>.</p>
     <div class="genciv"><select id="genCiv" aria-label="Civilization"></select> <b id="genSlots"></b></div>
     <div id="genList" class="flist"></div>
     <div style="text-align:right;margin-top:8px"><button class="btn" data-back>← Back</button></div></div></div>
@@ -328,6 +329,7 @@ img.aic{width:1.2em;height:1.2em;vertical-align:-0.22em;object-fit:contain}
   <button class="btn big mode" id="bBoss1v1" style="background:linear-gradient(#fff4c9,#ffd36b)">1 vs 1 CAMPAIGN</button>
   <button class="btn big mode" id="bBossRoyale" style="background:linear-gradient(#ffe9b9,#ffb13d)">CONQUEST</button>
   <button class="btn big mode" id="bChal" style="background:linear-gradient(#d9f7ff,#5cc8ff)">CHALLENGES</button>
+  <button class="btn genpick" id="bGenPick"><span class="gpimg" id="genPickImg"></span><span class="gptxt"><b>🎖️ GENERALS</b><small id="genPickTxt"></small></span><span class="gpgo">Choose ›</span></button>
   </div></div>
 <div id="campaign" class="screen hidden"><div class="card wide campcard"><div class="fhead"><h2>⚔️ Campaign</h2><div id="campProg" class="campprog"></div></div>
   <p id="campHint" style="margin:0 0 6px;opacity:.85">Each stage: a new land and a smarter boss. Clear a stage to unlock the next — your progress is saved.</p>
@@ -3019,7 +3021,7 @@ function setupMenus(){
   const max=Math.max(1,Math.min(40,save.max||1)); $('bPlay').textContent= max>1? `▶ Play Stage ${max}` : '▶ Play Stage 1';
   $('bPlay').onclick=()=>{ audio.init(); startLevel(Math.max(1,Math.min(40,save.max||1))); };
   $('bMini').onclick=()=>{ audio.init(); startLevel('mini'); };
-  $('bBW').onclick=()=>{ audio.init(); if(needTut()){ startTutorial(); return; } refreshContinue(); modeBtn('bChal','cal','CHALLENGES',chalSub()); $('bossPick').classList.remove('hidden'); };
+  $('bBW').onclick=()=>{ audio.init(); if(needTut()){ startTutorial(); return; } refreshContinue(); modeBtn('bChal','cal','CHALLENGES',chalSub()); genPickRow(); $('bossPick').classList.remove('hidden'); };
   $('bTut').onclick=()=>{ audio.init(); startTutorial(); };
   { const cl=campCleared(), cur=Math.min(CAMP_N,cl+1); modeBtn('bBoss1v1','swords','1 vs 1 CAMPAIGN', cl>=CAMP_N? 'All 10 stages cleared — replay any stage' : `Stage ${cur} of ${CAMP_N} · ${cl} cleared`); modeBtn('bChal','cal','CHALLENGES',chalSub()); }
   $('bBoss1v1').onclick=()=>{ audio.click(); $('bossPick').classList.add('hidden'); Campaign.open(); };
@@ -3046,7 +3048,7 @@ function setupMenus(){
     ask(bw.royale? 'Restart Warlords from the beginning?' : 'Restart this battle?', bw.royale? 'Your current conquest will be lost.' : 'Progress in this battle will be lost.', '↻ Restart', bwRestart); };
   $('bLevels').onclick=()=>{ audio.init(); buildLevels(); showScreen('levels'); };
   $('bHelp').onclick=()=>{ audio.init(); G.helpFrom='menu'; showScreen('help'); };
-  document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{ const arm=['forge','gear','decor','gens'], inArm=arm.some(i=>!$(i).classList.contains('hidden')); if(inArm && G.forgeFrom==='campaign'){ arm.forEach(i=>$(i).classList.add('hidden')); Campaign.open(); return; } if(inArm && G.forgeFrom==='result'){ arm.forEach(i=>$(i).classList.add('hidden')); $('result').classList.remove('hidden'); return; } if(G.helpFrom==='pause'){ G.helpFrom=null; $('help').classList.add('hidden'); $('pause').classList.remove('hidden'); } else showScreen('menu'); });
+  document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{ const arm=['forge','gear','decor','gens'], inArm=arm.some(i=>!$(i).classList.contains('hidden')); if(inArm && G.forgeFrom==='campaign'){ arm.forEach(i=>$(i).classList.add('hidden')); Campaign.open(); return; } if(inArm && G.forgeFrom==='boss'){ arm.forEach(i=>$(i).classList.add('hidden')); genPickRow(); $('bossPick').classList.remove('hidden'); return; } if(inArm && G.forgeFrom==='result'){ arm.forEach(i=>$(i).classList.add('hidden')); $('result').classList.remove('hidden'); return; } if(G.helpFrom==='pause'){ G.helpFrom=null; $('help').classList.add('hidden'); $('pause').classList.remove('hidden'); } else showScreen('menu'); });
   $('tc').onclick=()=>{ if(G.world&&G.ren){ const d=G.world.drum; G.ren.centerOn(d.x,d.y); } };
   $('bPause').onclick=()=>{ audio.init(); pause(true); };
   $('bResume').onclick=()=>bwSetPause(false);
@@ -3061,7 +3063,8 @@ function setupMenus(){
   $('bRForge').onclick=()=>{ audio.init(); audio.click(); G.forgeFrom='result'; $('result').classList.add('hidden'); renderGear(); $('gear').classList.remove('hidden'); };   // 🪙 Armory từ màn kết quả
   $('bGear').onclick=()=>{ audio.init(); audio.click(); G.forgeFrom='menu'; openGear(); };
   $('bAch').onclick=()=>{ audio.init(); audio.click(); $('menu').classList.add('hidden'); Ach.open(); };   /* 🏆 (6.0) */
-  $('bChal').onclick=()=>{ audio.click(); $('bossPick').classList.add('hidden'); Chal.open(); };   /* 📅 (6.0) */
+  $('bChal').onclick=()=>{ audio.click(); $('bossPick').classList.add('hidden'); Chal.open(); };
+  $('bGenPick').onclick=()=>{ audio.click(); G.forgeFrom='boss'; G.genCiv=save.civ; $('bossPick').classList.add('hidden'); ['gear','forge','decor'].forEach(s=>$(s).classList.add('hidden')); renderGens(); $('gens').classList.remove('hidden'); };   /* 🎖️ (7.1) chọn tướng ngay từ hộp BATTLE */   /* 📅 (6.0) */
   const armTab=(id)=>{ audio.click(); ['gear','forge','decor','gens'].forEach(s=>$(s).classList.toggle('hidden',s!==id)); if(id==='gear') renderGear(); else if(id==='forge') renderForge(); else if(id==='gens') renderGens(); else renderDecor(); };
   document.querySelectorAll('[data-armtab]').forEach(b=>{ if(!b.disabled) b.onclick=()=>armTab(b.dataset.armtab); });   /* 🎖️ (6.0) thẻ Tướng lĩnh trong Kho */
   $('bToDecor').onclick=()=>armTab('decor'); $('bToDecor2').onclick=()=>armTab('decor'); $('bDecGear').onclick=()=>armTab('gear'); $('bDecForge').onclick=()=>armTab('forge');
@@ -3123,6 +3126,9 @@ function genState(){ const g=save.gen||(save.gen={own:{},on:{},slot2:0}); if(!g.
   if(!g.on||Array.isArray(g.on)||typeof g.on!=='object') g.on={};
   for(const c of Object.keys(g.on)) g.on[c]=(Array.isArray(g.on[c])? g.on[c] : []).filter(id=>BW_HERO[id]&&BW_HERO[id].civ===c&&g.own[id]!=null).slice(0,g.slot2? 2 : 1);
   if(ref){ save.xu=(save.xu||0)+ref; G.genRefund=(G.genRefund||0)+ref; save.genRefund=(save.genRefund||0)+ref; Save.set(save); } return g; }
+function genPickRow(){ const c0=G.genCiv||save.civ, civ=BW_HEROES_OF[c0]? c0 : 'daiviet', P=genPack(civ), cv=BW_CIV[civ]||{}, im=$('genPickImg'), tx=$('genPickTxt'); if(!im||!tx) return;
+  im.innerHTML=P.map(p=>BW_HERO[p.id]? `<img alt="" src="${genPortrait(BW_HERO[p.id],76)}">` : '').join('');
+  tx.textContent= P.length? `${cv.icon||''} ${P.map(p=>(BW_HERO[p.id]||{}).name+' · Lv '+p.lv).join(' & ')}` : `${cv.icon||''} ${cv.name||''}: none chosen yet — recruit with coins`; }
 function genPack(civ){ const g=genState(); return (g.on[civ]||[]).map(id=>({id,lv:BW.genLevel(g.own[id])})); }
 const GEN_IMG={};
 function genPortrait(H,sz){ const k=H.id+':'+sz; if(GEN_IMG[k]) return GEN_IMG[k]; const D=BW_GEN_BY[H.skill], cv=BW_CIV[H.civ]||{}, c=document.createElement('canvas'); c.width=c.height=sz; const x=c.getContext('2d');
@@ -3779,10 +3785,10 @@ class BigWar{
   _updateVision(){
     const F=this.localFid;
     // VÙNG CHIẾM ĐÓNG: mọi cứ điểm của ta (kể cả đã rút hết quân) đều sáng; đường nối 2 cứ điểm của ta cũng sáng
-    const vw=[], N0=this.nodes; for(let i=0;i<N0.length;i++){ const n=N0[i]; if(n.owner===F) vw.push({x:n.x,y:n.y,r:this.visR}); }
+    const vw=[], N0=this.nodes; for(let i=0;i<N0.length;i++){ const n=N0[i]; if(n.owner===F) vw.push({x:n.x,y:n.y,r:this.visR*(n._gb&&n._gb.ranger? 1+n._gb.ranger : 1)}); }
     for(let ri=0,RD=this.roads;ri<RD.length;ri++){ const r=RD[ri]; if(r.a==null) continue; const A=this.nodes[r.a], B=this.nodes[r.b]; if(!A||!B||A.owner!==F||B.owner!==F) continue;
       const k=Math.ceil(r.len/300); for(let i=1;i<k;i++){ const q=this.roadAt(r,i/k); vw.push({x:q[0],y:q[1],r:330}); } }   /* sáng dọc theo đường cong */
-    for(let i=0,AR=this.armies;i<AR.length;i++){ const a=AR[i]; if(a.owner===F) vw.push({x:a.x,y:a.y,r:this.visR*0.8}); }
+    for(let i=0,AR=this.armies;i<AR.length;i++){ const a=AR[i]; if(a.owner===F) vw.push({x:a.x,y:a.y,r:this.visR*0.8*(a._gb&&a._gb.ranger? 1+a._gb.ranger : 1)}); }
     for(const s2 of this.scouts) if((s2.fid??0)===F) vw.push({x:s2.x,y:s2.y,r:300});
     if(this.tempVis) for(const v of this.tempVis) if(v.t>0) vw.push({x:v.x,y:v.y,r:v.r});   /* 🧭 la bàn */
     this._viewers=vw;
@@ -3826,7 +3832,7 @@ class BigWar{
     const cv=this.civOf(n.owner); if(cv&&cv.def) d*=cv.def;
     if(this.up) d*=this.upMul('armor',n.owner);   /* ⚒️ Lò rèn: Fortify */
     if(this._foeDef&&n.owner!==this.localFid&&n.owner!==2) d*=this._foeDef;   /* ★/∞ cứ điểm đối thủ vững hơn */
-    if(n.owner===this.localFid&&this.genK&&this.genK.warden) d*=1+this.genK.warden;   /* 🎖️ tướng Thủ thành */
+    if(n._gb&&n._gb.warden&&n.owner===this.localFid) d*=1+n._gb.warden;   /* 🎖️ (7.1) tướng Thủ thành: chỉ cứ điểm ông đang trấn giữ */
     if(n.bagT>0) d*=BW.gear.bagMul;   /* 🧱 bao cát (6.1) */
     return d; }
   ambushMult(n){ // phục kích: x2 đến x10 tùy địa hình + binh chủng (nhân thêm khắc chế khi vào trận)
@@ -4206,7 +4212,7 @@ class BigWar{
       if(mine&&b.kind==='siege') this.texts.push({x,y:y-140,s:'🏰 Siege — a long battle',col:'#ffd54a',t:0,max:2.2});
       else if(mine&&b.kind==='field'&&big>=2) this.texts.push({x,y:y-140,s:`⚡ ×${big>=10?Math.round(big):big.toFixed(1)} outnumbered — quick rout`,col:'#7dffcf',t:0,max:2.2}); }
     for(const S of [b.A,b.B]) for(const e of S.es){ if(e.kind==='army'&&e.ref.smokeT>0){ S.mul*=BW.gear.smokeMul; e.ref.smokeT=0; this.texts.push({x,y:y-110,s:'💨 Strike from the smoke ×'+BW.gear.smokeMul,col:'#ffe08a',t:0,max:2,big:1}); } }
-    { const gA=this.genK&&this.genK.vanguard; if(gA) for(const S of [b.A,b.B]) if(S.fid===this.localFid) S.mul*=1+gA; }
+    for(const S of [b.A,b.B]){ if(S.fid!==this.localFid) continue; let gA=0; for(const e of S.es) if(e.ref&&e.ref._gb&&e.ref._gb.vanguard) gA+=e.ref._gb.vanguard; if(gA) S.mul*=1+gA; }   /* 🎖️ (7.1) tướng Tiên phong: chỉ bên có đạo quân / cứ điểm ông chỉ huy */
     if(this.hornMul) for(const S of [b.A,b.B]) this.hornMul(S,null,x,y);   /* 📯 tù và (6.1) */   /* 🎖️ tướng Tiên phong: đánh mạnh hơn */
     for(const e of b.A.es) this.bLock(e,b); for(const e of b.B.es) this.bLock(e,b);
     this.battles.push(b);
@@ -4276,7 +4282,7 @@ class BigWar{
       for(const a2 of wa){ if(a2.done||a2.count<=0) continue; const h=this.nearOwnBase(a2,650); if(h) this.marchHome(a2,h); } }
     const F=this.localFid;
     if(winS.fid===F){ this.stats.win++; if(b.kind==='ambush') this.stats.amb=(this.stats.amb||0)+1;
-      const md=this.genK&&this.genK.medic; if(md&&(b.lostP||0)>0){ const live=winS.es.map(e=>e.ref).filter(r=>r&&!r.done&&r.count>0&&r.owner===F).sort((p,q)=>q.count-p.count)[0]; const back=Math.round(b.lostP*md); if(live&&back>0){ live.count+=back; b.lostP=0; this.texts.push({x:live.x,y:live.y-96,s:`💉 +${bwN(back)} healed`,col:'#ff9ed8',t:0,max:1.8,big:1}); } } }   /* 🎖️ Hoa Đà: cứu lại một phần quân đã mất trong trận thắng */
+      let md=0; for(const e of winS.es) if(e.ref&&e.ref._gb&&e.ref._gb.medic) md+=e.ref._gb.medic; if(md&&(b.lostP||0)>0){ const live=winS.es.map(e=>e.ref).filter(r=>r&&!r.done&&r.count>0&&r.owner===F).sort((p,q)=>q.count-p.count)[0]; const back=Math.round(b.lostP*md); if(live&&back>0){ live.count+=back; b.lostP=0; this.texts.push({x:live.x,y:live.y-96,s:`💉 +${bwN(back)} healed`,col:'#ff9ed8',t:0,max:1.8,big:1}); } } }   /* 🎖️ Hoa Đà: cứu lại một phần quân đã mất trong trận thắng */
     else if(loseS.fid===F) this.stats.lose++;
     this.noteFor(winS.fid,'🏆 Victory!',b.x,b.y,'🏆'); this.noteFor(loseS.fid,'💀 Defeat!',b.x,b.y,'💀');
     this.battleFx(b.x,b.y,b.ter,true);
@@ -5354,6 +5360,7 @@ class BigWar{
           if(u===this.selA&&!this.sel){ const fv=Math.round(u.food??100), left=Math.round(this.packT(u)*fv/100/(u.camped?0.5:1));
             sup= (u.prep>0? `🌾 preparing ${Math.ceil(u.prep)}s` : `🌾 ${fv}% ≈ ${left}s`+(u._cv? ' · 🐂 convoy coming' : fv<BW.food.low? ' · ⚠️ no depot in range' : ''))+'   '; }
           if(mix.length>1) l1=`🏰 ${bwN(u.count)} troops: `+mix.slice(0,4).map(q=>`${UNIT[q[0]]?UNIT[q[0]].emoji:''} ${bwN(q[1])}`).join(' · ')+` · on ${BW.terIcon[ter]||''} ${BW.terName[ter]||ter}`;
+          if(u._gl&&u._gl.length&&typeof BW_HERO!=='undefined') l1='🎖️ '+u._gl.map(id=>(BW_HERO[id]||{}).name).join(' & ')+' · '+l1;   /* (7.1) tướng đang chỉ huy đạo quân / cứ điểm này */
           l2=`${sup}${M.good.length? '▲ beats '+em(M.good)+'   ' : ''}${M.bad.length? '▼ weak to '+em(M.bad)+'   ' : ''}${mv}`; }
         const up= L.narrow&&L.vh>L.vw;   /* máy dọc hẹp: thẻ nằm trên nút 📣; còn lại (kể cả máy ngang nhỏ): hàng đáy, bên phải nút mai phục */
         const x0= up? L.X0+10 : L.amb.x+L.amb.w+10, maxW=L.X1-66-x0-20, bottom= up? L.rally.y-8 : L.Y1-10;
@@ -5369,7 +5376,7 @@ class BigWar{
       const sc2=this.scale||1; let mx=(m.wx-this.camX)*sc2, my2=(m.wy-this.camY)*sc2;
       const zc=L.narrow?0:66, mwMax=Math.min(360,L.W-20-zc); let fs=18, tw=0; for(;fs>=12;fs--){ c.font=`800 ${fs}px ${FONT}`; tw=0; for(const o of m.opts) tw=Math.max(tw,c.measureText(o.s).width); if(tw+38<=mwMax) break; } fs=Math.max(12,fs); // máy hẹp: menu (hộp chặn) được phủ cột nút ＋－
       // 🌾 dòng dự báo hậu cần (chuẩn bị lương bao lâu · đi bao lâu · lương có đủ không): chữ nhỏ, tự xuống dòng, không bấm được
-      let inf=null, ihd=0; if(m.info){ c.font=`700 12px ${FONT}`; const iw=Math.max(190,Math.min(mwMax,Math.max(Math.ceil(tw)+38,Math.ceil(c.measureText(m.info.s).width)+30))); inf=bwWrap(c,m.info.s,iw-28,2); let w2=0; for(const q of inf) w2=Math.max(w2,c.measureText(q).width); tw=Math.max(tw,w2-10); ihd=inf.length*15+7; }
+      let inf=null, ihd=0; if(m.info||m.who){ c.font=`700 12px ${FONT}`; const iS=m.info? m.info.s : '', iw=Math.max(190,Math.min(mwMax,Math.max(Math.ceil(tw)+38,Math.ceil(c.measureText(iS).width)+30,m.who? Math.ceil(c.measureText(m.who).width)+30 : 0))); inf=(m.who? bwWrap(c,m.who,iw-28,1) : []).concat(iS? bwWrap(c,iS,iw-28,2) : []);   /* (7.1) dòng đầu: tên nước của mục tiêu */ let w2=0; for(const q of inf) w2=Math.max(w2,c.measureText(q).width); tw=Math.max(tw,w2-10); ihd=inf.length*15+7; }
       /* (5.4) hàng chọn BINH CHỦNG (khi kho có ≥2 loại) và hàng chọn LƯỢNG quân — chỉ khi ra lệnh từ một cứ điểm của ta */
       let selN=null, selRows=[], selH=0; if(m.src&&m.src.kind==='node'&&m.src.ref&&m.src.ref.owner===this.localFid&&m.src.ref.count>=BW.sendMin*2&&m.opts.some(o=>o.id==='attack'||o.id==='move'||o.id==='siege'||o.id==='hunt'||o.id==='merge'||o.id==='join')){ selN=m.src.ref;
         const S=this.sendSel&&this.sendSel.node===selN.id? this.sendSel : {type:null,frac:1}, ml=this.mixList(selN);
@@ -5384,7 +5391,7 @@ class BigWar{
       c.fillStyle='rgba(25,15,45,0.95)'; rr(c,mx,my2,mw,mh,14); c.fill();
       c.strokeStyle='#ffd54a'; c.lineWidth=2.5; rr(c,mx,my2,mw,mh,14); c.stroke();
       c.textAlign='left';
-      if(inf){ c.font=`700 12px ${FONT}`; c.fillStyle= m.info.warn? '#ffb4a8' : '#cfe9b5'; inf.forEach((q,i)=>c.fillText(q,mx+16,my2+19+i*15)); }
+      if(inf){ c.font=`700 12px ${FONT}`; const w0=m.who? 1 : 0; inf.forEach((q,i)=>{ c.fillStyle= i<w0? '#ffd54a' : (m.info&&m.info.warn? '#ffb4a8' : '#cfe9b5'); c.fillText(q,mx+16,my2+19+i*15); }); }
       if(selN){ const y0=my2+7+ihd-selH; selRows.forEach((row,ri)=>{ const n=row.length, gap=5, cw=(mw-16-gap*(n-1))/n, cy=y0+ri*36; row.forEach((q,ci)=>{ const cx=mx+8+ci*(cw+gap);
             if(q.lab){ c.font=`800 13px ${FONT}`; c.fillStyle='#7dffcf'; c.textAlign='center'; c.fillText(q.s,cx+cw/2,cy+20); c.textAlign='left'; return; }
             c.fillStyle= q.on? '#ffd54a' : 'rgba(255,255,255,0.12)'; rr(c,cx,cy,cw,30,9); c.fill(); c.font=`800 ${cw<52?12:14}px ${FONT}`; c.fillStyle= q.on? '#2b1d00' : '#ffe9c9'; c.textAlign='center'; c.fillText(q.s,cx+cw/2,cy+20); c.textAlign='left';
@@ -5396,7 +5403,7 @@ class BigWar{
       c.textAlign='center'; }
     // dòng hướng dẫn 9 giây đầu: tự xuống dòng trên máy hẹp, nằm trên mép đáy an toàn
     this._hintOn=false;
-    if(!this.tut && !this.sel && !this.selA && this.time<9 && !this.rallyPick && !this.rallyOpen && !this.menu){ this._hintOn=true; const a2=0.6+0.4*Math.sin(tm*4); c.globalAlpha=a2; c.lineWidth=5; c.strokeStyle='#2a1a12'; c.textAlign='center';
+    if(!this.tut && !this.sel && !this.selA && this.time<9 && !this.rallyPick && !this.rallyOpen && !this.menu && !this.infoC && !this.genPick){ this._hintOn=true; const a2=0.6+0.4*Math.sin(tm*4); c.globalAlpha=a2; c.lineWidth=5; c.strokeStyle='#2a1a12'; c.textAlign='center';
       const s='Tap a BLUE army, then tap ANYWHERE: empty ground = camp, enemy = pursue. Forests/valleys/fords trigger AUTO-AMBUSH x2–x10. Enemy numbers stay hidden — 🕵️ SCOUT them!';
       const sShort='Tap a BLUE army, then tap a target. Forests, valleys & fords = AMBUSH. 🕵️ SCOUT hidden enemies!';
       const maxW=L.W-28; let fz=16, lines=null; for(;fz>=13;fz--){ c.font=`800 ${fz}px ${FONT}`; if(c.measureText(s).width<=maxW){ lines=[s]; break; } }
@@ -5575,12 +5582,12 @@ const MV_PROF_W={}; for(const b in MV_PROF) MV_PROF_W[b]=MV_PROF[b].map(k=>k+'w'
 BigWar.prototype.mvProfile=function(a){ const cav=a.type==='cavalry', k= cav? 'H' : a.type==='assassin'? 'R' : 'F',   /* (5.4) đại quân không còn bị cấm rừng núi: đông quân chỉ đi chậm hơn theo quân số */
   T= a.plankT>0? MV_PROF_W : MV_PROF;
   const cv=this.civOf? this.civOf(a.owner) : null; let pf= cv&&cv.pass&&!cav? cv.pass : '';
-  if(!cav&&a.owner===this.localFid&&this.genK&&this.genK.guide) pf+= this.genK.guide>=3? 'fm' : 'f';   /* 🎖️ tướng Dẫn đường: rừng (cấp 3+: cả núi) không làm chậm */
+  if(!cav&&a._gb&&a._gb.guide&&a.owner===this.localFid) pf+= a._gb.guide>=3? 'fm' : 'f';   /* 🎖️ tướng Dẫn đường: rừng (cấp 3+: cả núi) không làm chậm */
   if(pf) return T[k][(pf.indexOf('f')>=0? 1:0)+(pf.indexOf('m')>=0? 2:0)];
   return T[k][0]; };
 BigWar.prototype.mvSpeed=function(a,key){ const C=this.navCost(key), c=C[this.navCell(a.x,a.y)]; const m= c<1e9? 1/c : 0.4; // lỡ đứng trong vùng cấm: lết ra với 40% tốc độ
   const cv=this.civOf? this.civOf(a.owner) : null; let k=1; if(cv){ if(cv.spd&&!(cv.spdType&&cv.spdType!==a.type)) k*=cv.spd; if(cv.road&&this.nav.flag[this.navCell(a.x,a.y)]===4) k*=cv.road; }
-  if(a.teaT>0) k*=BW.gear.teaMul; if(this.calZ&&this.calZ.length) k*=this.calMul(a); if(this.up) k*=this.upMul('speed',a.owner); if(a.owner===this.localFid&&this.genK&&this.genK.rider) k*=1+this.genK.rider;   /* 🎖️ tướng Khinh kỵ */   /* 🍵 trà gừng · ⚒️ lò rèn (Speed) */
+  if(a.teaT>0) k*=BW.gear.teaMul; if(this.calZ&&this.calZ.length) k*=this.calMul(a); if(this.up) k*=this.upMul('speed',a.owner); if(a._gb&&a._gb.rider&&a.owner===this.localFid) k*=1+a._gb.rider;   /* 🎖️ tướng Khinh kỵ */   /* 🍵 trà gừng · ⚒️ lò rèn (Speed) */
   return BW.speed*m*(BW.typeSpeed[a.type]||1)*k*BW.sizeSpd(a.count); };   // đại quân đi chậm hơn (src/09d_supply.js)
 
 // ---- A*: trả {pts:[[x,y]...] (không gồm điểm xuất phát), ok (tới đúng đích?), cost (quãng đường quy đổi theo thời gian)} ----
@@ -6757,14 +6764,14 @@ if(typeof setupMenus==='function'){ try{ setupMenus(); }catch(e){} }   /* dựng
 // Không áp dụng ở P2P (hai người phải ngang nhau) và trận hướng dẫn.
 // 8 TÀI NĂNG (6.2: tướng có thật ở 09m_heroes.js, mỗi vị mang một tài năng)
 const BW_GENERALS=[
-  {id:'vanguard', name:'Attack',    icon:'⚔️', cost:250, w:5, col:'#ef4444', skill:'Attack',   desc:(v)=>`Your troops hit ${pct(v)} harder`,                 val:(l)=>0.05+0.02*(l-1)},
-  {id:'warden',   name:'Defence', icon:'🛡️', cost:220, w:3, col:'#64748b', skill:'Defence',  desc:(v)=>`Your strongholds defend ${pct(v)} better`,           val:(l)=>0.08+0.03*(l-1)},
-  {id:'rider',    name:'March',     icon:'🐎', cost:200, w:2, col:'#f59e0b', skill:'March',    desc:(v)=>`Your armies march ${pct(v)} faster`,                 val:(l)=>0.06+0.02*(l-1)},
-  {id:'ranger',   name:'Sight',        icon:'🏹', cost:180, w:1, col:'#22c55e', skill:'Sight',    desc:(v)=>`You see ${pct(v)} further through the fog`,          val:(l)=>0.15+0.05*(l-1)},
-  {id:'guide',    name:'Pathfinder', icon:'🌲', cost:240, w:0, col:'#15803d', skill:'Pathfinder', desc:(v,l)=>`Your foot troops cross ${l>=3? 'forests and mountains' : 'forests'} at full speed`+(l>=3? '' : ' (mountains too from level 3)'), val:(l)=>l},
-  {id:'medic',    name:'Field medic',    icon:'💉', cost:260, w:4, col:'#ec4899', skill:'Field medic', desc:(v)=>`After each battle you win, ${pct(v)} of the troops you lost there return`, val:(l)=>0.10+0.04*(l-1)},
-  {id:'recruiter',name:'Recruiting',     icon:'📣', cost:230, w:3, col:'#8b5cf6', skill:'Recruiting', desc:(v)=>`Your camps and farms raise troops ${pct(v)} faster`, val:(l)=>0.08+0.03*(l-1)},
-  {id:'treasurer',name:'Treasury',     icon:'💰', cost:300, w:2, col:'#eab308', skill:'Treasury', desc:(v)=>`You earn ${pct(v)} more Meme Coins`,                val:(l)=>0.15+0.05*(l-1)},
+  {id:'vanguard', name:'Attack',    icon:'⚔️', cost:250, w:5, col:'#ef4444', skill:'Attack',   desc:(v)=>`The army he leads hits ${pct(v)} harder`,          val:(l)=>0.10+0.03*(l-1), at:'army'},
+  {id:'warden',   name:'Defence', icon:'🛡️', cost:220, w:3, col:'#64748b', skill:'Defence',  desc:(v)=>`The camp or post he holds defends ${pct(v)} better`, val:(l)=>0.15+0.04*(l-1), at:'post'},
+  {id:'rider',    name:'March',     icon:'🐎', cost:200, w:2, col:'#f59e0b', skill:'March',    desc:(v)=>`The army he leads marches ${pct(v)} faster`,       val:(l)=>0.10+0.03*(l-1), at:'army'},
+  {id:'ranger',   name:'Sight',        icon:'🏹', cost:180, w:1, col:'#22c55e', skill:'Sight',    desc:(v)=>`He sees ${pct(v)} further through the fog`,       val:(l)=>0.35+0.10*(l-1), at:'any'},
+  {id:'guide',    name:'Pathfinder', icon:'🌲', cost:240, w:0, col:'#15803d', skill:'Pathfinder', desc:(v,l)=>`The foot army he leads crosses ${l>=3? 'forests and mountains' : 'forests'} at full speed`+(l>=3? '' : ' (mountains too from level 3)'), val:(l)=>l, at:'army'},
+  {id:'medic',    name:'Field medic',    icon:'💉', cost:260, w:4, col:'#ec4899', skill:'Field medic', desc:(v)=>`After a battle he wins, ${pct(v)} of the troops lost there return`, val:(l)=>0.15+0.05*(l-1), at:'army'},
+  {id:'recruiter',name:'Recruiting',     icon:'📣', cost:230, w:3, col:'#8b5cf6', skill:'Recruiting', desc:(v)=>`All your camps and farms raise troops ${pct(v)} faster (whole realm)`, val:(l)=>0.08+0.03*(l-1), at:'realm'},
+  {id:'treasurer',name:'Treasury',     icon:'💰', cost:300, w:2, col:'#eab308', skill:'Treasury', desc:(v)=>`You earn ${pct(v)} more Meme Coins (whole realm)`, val:(l)=>0.15+0.05*(l-1), at:'realm'},
 ];
 function pct(v){ return '+'+Math.round(v*100)+'%'; }
 const BW_GEN_BY={}; for(const g of BW_GENERALS) BW_GEN_BY[g.id]=g;
@@ -6776,10 +6783,10 @@ BW.genLevel=function(xp){ let l=1; for(let i=1;i<BW.genXP.length;i++) if((xp|0)>
 BigWar.prototype.genSetup=function(list){ this.gens=[]; this.genK={}; if(!list||(this.cfg&&(this.cfg.p2p||this.cfg.tut))) return;
   for(const g of list){ const H=typeof BW_HERO!=='undefined'&&BW_HERO[g.id], D=H&&BW_GEN_BY[H.skill]; if(!D||this.gens.length>=2||this.gens.some(x=>x.id===g.id)) continue;
     const lv=Math.max(1,Math.min(5,g.lv|0)); this.gens.push({id:g.id,skill:H.skill,name:H.name,lv}); this.genK[H.skill]= H.skill==='guide'? Math.max(this.genK.guide||0,D.val(lv)) : (this.genK[H.skill]||0)+D.val(lv); }   /* hai tướng cùng tài năng: cộng dồn (Dẫn đường lấy cấp cao hơn) */
-  const K=this.genK; if(K.ranger){ this.visR=Math.round(this.visR*(1+K.ranger)); this._visT=0; if(this._updateVision) this._updateVision(); }
+  const K=this.genK;
   if(K.recruiter) this.L.grow*=1+K.recruiter;
   if(K.treasurer) this._coinK=(this._coinK||1)*(1+K.treasurer);
-  if(this.gens.length){ const c=this.nodes.find(n=>n.owner===this.localFid&&n.camp)||this.nodes[0]; this.note('🎖️ '+this.gens.map(x=>BW_GEN_BY[x.skill].icon+' '+x.name+' (Lv '+x.lv+')').join(' · ')+(this.gens.length>1? ' ride' : ' rides')+' with you',c.x,c.y,'🎖️'); } };
+  if(this.gens.length&&this.genPlace) this.genPlace(); };   /* (7.1) tướng đóng ở kinh đô, người chơi giao đạo quân cho từng vị (src/09r_command.js) */
 BigWar.prototype.gen=function(id){ return this.genK? this.genK[id]||0 : 0; };
 
 // ---- 09m_heroes.js
@@ -7296,6 +7303,140 @@ BigWar.prototype.mpVictory=function(){ if(this.over) return; const alive=new Set
   if(alive.size<=1){ const w=alive.size? [...alive][0] : -1; this.over=true; this.result={win:w===this.localFid, winFid:w}; if(typeof audio!=='undefined'){ if(this.result.win) audio.win&&audio.win(); else audio.lose&&audio.lose(); } } };
 // người chơi rời phòng giữa trận: nước đó giao cho máy
 BigWar.prototype.mpLeave=function(fid){ if(this.humans&&this.humans.delete(fid)){ const c=this.nodes.find(n=>n.camp&&n.owner===fid); if(c) this.note('🤖 '+this.natName(fid)+' left — a bot takes over',c.x,c.y,'🤖'); } };
+
+// ---- 09r_command.js
+// ============ 🎖️ (7.1) TƯỚNG CẦM QUÂN + 🏳️ THẺ THÔNG TIN QUỐC GIA ============
+// · Tướng mang vào trận đóng ở KINH ĐÔ. Người chơi chạm chân dung tướng (hàng nút góc trái dưới) rồi chạm một đạo quân / cứ điểm của ta → tướng sang chỉ huy nơi đó.
+// · Tài năng chỉ có hiệu lực ở nơi tướng đang ở (Tiến công, Hành quân, Dẫn đường, Quân y: đạo quân ông cầm; Thủ thành: cứ điểm ông giữ; Tầm nhìn: quanh ông).
+//   Chiêu mộ và Ngân khố vẫn có hiệu lực toàn cõi.
+// · Đạo quân của tướng nhập vào đạo khác / vào trại → tướng đi theo. Đạo quân tan / cứ điểm mất → tướng chạy về trại gần nhất (không chết).
+// · Đổi chỗ xong phải chờ BW.genMoveCd giây mới đổi tiếp (không nhảy tướng Tiến công từ trận này sang trận khác liên tục).
+// · Chạm vào đạo quân / cứ điểm của nước khác: hiện thẻ quốc gia (tên nước, văn minh, quan hệ với ta, quân số, binh chủng tinh nhuệ, số trại/cứ điểm).
+BW.genMoveCd=20;
+BigWar.prototype.genPlace=function(){ const F=this.localFid, cap=this.nodes.find(n=>n.capOf===F&&n.owner===F)||this.nodes.find(n=>n.camp&&n.owner===F)||this.nodes.find(n=>n.owner===F);
+  for(const g of this.gens){ g.at=cap||null; g.cd=0; }
+  this.genSync();
+  if(this.gens.length&&cap) this.note('🎖️ '+this.gens.map(g=>g.name).join(' & ')+(this.gens.length>1? ' wait' : ' waits')+' at your capital — tap '+(this.gens.length>1? 'a portrait' : 'the portrait')+' (bottom left), then an army to give command',cap.x,cap.y,'🎖️'); };
+// ghi lại trên từng nơi đóng quân: _gb = hiệu lực tài năng, _gl = danh sách mã tướng (chỉ số và chuỗi — lưu ván an toàn)
+BigWar.prototype.genSync=function(){ for(const n of this.nodes) if(n._gb||n._gl){ n._gb=null; n._gl=null; } for(const a of this.armies) if(a._gb||a._gl){ a._gb=null; a._gl=null; }
+  for(const g of this.gens||[]){ const h=g.at; if(!h) continue; const D=BW_GEN_BY[g.skill]; if(!D) continue; const v=D.val(g.lv);
+    const gb=h._gb||(h._gb={}); gb[g.skill]= g.skill==='guide'? Math.max(gb.guide||0,v) : (gb[g.skill]||0)+v; (h._gl||(h._gl=[])).push(g.id); }
+  this._visT=0; };
+BigWar.prototype.genAlive=function(h){ const F=this.localFid; if(!h) return false; return h.id!=null&&this.nodes[h.id]===h? h.owner===F : (!h.done&&h.count>0&&h.owner===F&&this.armies.includes(h)); };
+BigWar.prototype.genName=function(h){ if(!h) return 'nowhere'; const isN=h.id!=null&&this.nodes[h.id]===h;
+  if(isN) return h.capOf===this.localFid? 'your capital' : h.camp? 'a camp' : 'a post';
+  return `an army of ${bwN(h.count)}`; };
+// tìm nơi mới cho tướng khi nơi cũ không còn (đạo quân nhập đạo khác, vào trại, tan; cứ điểm bị chiếm)
+BigWar.prototype.genSweep=function(){ if(!this.gens||!this.gens.length) return; const F=this.localFid; let ch=false;
+  for(const g of this.gens){ if(g.cd>0) g.cd=Math.max(0,g.cd-(this._gDt||0)); if(this.genAlive(g.at)) continue; const h=g.at, x=h? h.x : null, y=h? h.y : null; let to=null, lost=false;
+    if(h&&h.to>=0&&h.id==null){ const nd=this.nodes[h.to]; if(nd&&nd.owner===F&&hyp(nd.x-h.x,nd.y-h.y)<90) to=nd; }   /* đạo quân vào trại / cứ điểm của ta */
+    if(!to&&h){ let bd=170; for(const a of this.armies){ if(a.done||a.count<=0||a.owner!==F) continue; const d=hyp(a.x-x,a.y-y); if(d<bd){ bd=d; to=a; } } }   /* nhập vào đạo quân bên cạnh / tàn quân rút chạy */
+    if(!to&&h){ let bd=170; for(const n of this.nodes){ if(n.owner!==F) continue; const d=hyp(n.x-x,n.y-y); if(d<bd){ bd=d; to=n; } } if(to) lost=true; }
+    if(!to){ lost=!!h&&h.owner===F||!!h&&h.id!=null; let bd=1e12; const px=x??BW.W/2, py=y??BW.H/2; for(const n of this.nodes){ if(n.owner!==F||!n.camp) continue; const d=hyp(n.x-px,n.y-py); if(d<bd){ bd=d; to=n; } }
+      if(!to) for(const n of this.nodes){ if(n.owner!==F) continue; const d=hyp(n.x-px,n.y-py); if(d<bd){ bd=d; to=n; } } }
+    if(to===h) continue; g.at=to; ch=true;
+    if(lost&&to) this.note(`🎖️ ${g.name} escaped and fell back to ${this.genName(to)}`,to.x,to.y,'🎖️'); }
+  if(ch) this.genSync(); };
+BigWar.prototype.genAssign=function(g,h){ if(!g||!h||h===g.at) return false; g.at=h; g.cd=BW.genMoveCd; this.genSync(); const D=BW_GEN_BY[g.skill];
+  const where=h.id!=null&&this.nodes[h.id]===h? (h.camp? 'holds this camp' : 'holds this post') : 'now leads this army', lim= D.at==='post'&&!(h.id!=null&&this.nodes[h.id]===h)? ' (his Defence talent only works in a camp or post)' : D.at==='realm'? ' (his talent works for the whole realm)' : '';
+  this.texts.push({x:h.x,y:h.y-110,s:`🎖️ ${g.name} ${where}${lim}`,col:'#ffd54a',t:0,max:2.4,big:1}); audio.order&&audio.order(); return true; };
+// ---------- vòng lặp: theo dõi tướng mỗi khung hình ----------
+{ const U=BigWar.prototype.update; BigWar.prototype.update=function(dt){ const r=U.call(this,dt); this._gDt=dt; if(this.gens&&this.gens.length) this.genSweep(); if(this.infoC&&this.infoC.ref&&(this.infoC.ref.done||this.infoC.ref.count<=0&&this.infoC.kind==='army')) this.infoC=null; return r; }; }
+// ---------- lưu / tải ván ----------
+{ const S=BigWar.prototype.saveState, L=BigWar.prototype.loadState;
+  BigWar.prototype.saveState=function(){ const o=S.call(this); o.cmd=(this.gens||[]).map(g=>{ const h=g.at; return {id:g.id,cd:g.cd||0,a:h? this.armies.indexOf(h) : -1,n:h&&h.id!=null&&this.nodes[h.id]===h? h.id : -1}; }); return o; };
+  BigWar.prototype.loadState=function(sv){ const r=L.call(this,sv); for(const n of this.nodes){ n._gb=null; n._gl=null; } for(const a of this.armies){ a._gb=null; a._gl=null; }
+    if(this.gens&&this.gens.length){ const C=sv.cmd||[]; let any=false;
+      for(const g of this.gens){ const c=C.find(q=>q.id===g.id); g.cd=c? c.cd||0 : 0; g.at= c? (c.a>=0? this.armies[c.a] : c.n>=0? this.nodes[c.n] : null) : null; if(g.at) any=true; }
+      if(!any) this.genPlace(); else { this.genSync(); this.genSweep(); } }
+    return r; }; }
+// ---------- chân dung tướng cho canvas ----------
+BW._gImg={};
+BW.genImg=function(id){ let im=BW._gImg[id]; if(im) return im.complete&&im.naturalWidth? im : null; const H=typeof BW_HERO!=='undefined'&&BW_HERO[id]; if(!H||typeof genPortrait!=='function') return null;
+  im=BW._gImg[id]=new Image(); try{ im.src=genPortrait(H,96); }catch(e){} return im.complete&&im.naturalWidth? im : null; };
+function bwGenBadge(c,x,y,r,ids,tm){ ids.forEach((id,i)=>{ const cx=x-i*r*1.3, im=BW.genImg(id), H=BW_HERO[id]||{};
+    c.save(); c.globalAlpha=0.35; c.fillStyle='#000'; c.beginPath(); c.arc(cx+2,y+3,r,0,7); c.fill(); c.restore();
+    if(im) c.drawImage(im,cx-r,y-r,r*2,r*2); else { c.fillStyle='#3b2a14'; c.beginPath(); c.arc(cx,y,r,0,7); c.fill(); c.font=`${Math.round(r*1.1)}px system-ui`; c.textAlign='center'; c.fillText('🎖️',cx,y+r*0.4); }
+    c.strokeStyle='#ffd54a'; c.lineWidth=Math.max(2,r*0.16); c.beginPath(); c.arc(cx,y,r,0,7); c.stroke(); }); }
+{ const DA=BigWar.prototype.drawArmy, DN=BigWar.prototype.drawNode;
+  BigWar.prototype.drawArmy=function(c,a,tm){ DA.call(this,c,a,tm); if(a._gl&&a._gl.length&&a.owner===this.localFid){ const r=Math.max(22,16/(this.scale||1)); bwGenBadge(c,a.x-62-r,a.y-34-r,r,a._gl,tm); } };   /* chân dung luôn ≥ 32 điểm ảnh trên màn hình, kể cả khi thu nhỏ bản đồ */
+  BigWar.prototype.drawNode=function(c,n,tm){ DN.call(this,c,n,tm); if(n._gl&&n._gl.length&&n.owner===this.localFid){ const r=Math.max(n.camp? 26 : 22,16/(this.scale||1)); bwGenBadge(c,n.x+(n.camp? 44 : 22)+r,n.y-(n.camp? 66 : 40)-r,r,n._gl,tm); } }; }
+// ---------- hàng chân dung tướng (góc trái dưới, cạnh nút 📣 và 🎒) ----------
+BigWar.prototype.genBarOn=function(){ return !!(this.gens&&this.gens.length&&!this.over&&!this.rallyOpen&&!this.rallyPick&&!this.gearOpen&&!this._retreatBtn&&!(this.tut&&!this.tut.done)); };
+BigWar.prototype.genBtnRects=function(L){ const R=L.rally, n=(this.gens||[]).length; let x=R.x+R.w+8; if(this.gearHudOn&&this.gearHudOn()) x+=R.w+8; const out=[];
+  for(let i=0;i<n;i++) out.push({x:x+i*(R.w+8),y:R.y,w:R.w,h:R.h,g:this.gens[i]}); return out; };
+{ const DH=BigWar.prototype.drawHud;
+  BigWar.prototype.drawHud=function(c,vw,vh,tm){ DH.call(this,c,vw,vh,tm); const L=this._L; this._genBtns=null; this._genHint=null; this._infoBox=null; if(!L) return;
+    const FONT='"Baloo 2",system-ui';
+    if(this.genBarOn()){ const rs=this.genBtnRects(L); this._genBtns=rs;
+      for(const r of rs){ const g=r.g, pick=this.genPick===g, cx=r.x+r.w/2, cy=r.y+r.h/2, rad=r.w/2;
+        c.fillStyle= pick? 'rgba(255,213,74,0.95)' : 'rgba(30,24,54,0.85)'; rr(c,r.x,r.y,r.w,r.h,24); c.fill();
+        const im=BW.genImg(g.id); c.globalAlpha= g.at? 1 : 0.4; if(im) c.drawImage(im,r.x+3,r.y+3,r.w-6,r.h-6); else { c.font='24px system-ui'; c.textAlign='center'; c.fillText('🎖️',cx,cy+8); } c.globalAlpha=1;
+        c.strokeStyle= pick? '#fff' : '#ffd54a'; c.lineWidth= pick? 3+Math.sin(tm*8) : 2; rr(c,r.x,r.y,r.w,r.h,24); c.stroke();
+        if(g.cd>0){ c.strokeStyle='rgba(20,12,36,0.85)'; c.lineWidth=5; c.beginPath(); c.arc(cx,cy,rad-3,-Math.PI/2,-Math.PI/2+Math.PI*2*(g.cd/BW.genMoveCd)); c.stroke(); } }
+      if(this.genPick){ const g=this.genPick, last=rs[rs.length-1], side=L.X1-66-(last.x+last.w+10)-24>=170, x0= side? last.x+last.w+10 : L.X0+10, xR=L.X1-66, maxW=xR-x0-24;   /* máy dọc hẹp: dòng gợi ý nằm phía trên hàng nút */
+        const t=g.cd>0? `🎖️ ${g.name} is still riding — ready in ${Math.ceil(g.cd)}s` : `🎖️ Tap one of your armies or posts for ${g.name} to command · tap his portrait again to find him`;
+        let fs=15, lines=null; for(;fs>=12;fs--){ c.font=`800 ${fs}px ${FONT}`; if(c.measureText(t).width<=maxW){ lines=[t]; break; } }
+        if(!lines){ fs=12; c.font=`800 ${fs}px ${FONT}`; lines=bwWrap(c,t,Math.max(80,maxW),3); }
+        let tw=0; for(const s of lines) tw=Math.max(tw,c.measureText(s).width); const bw3=Math.ceil(tw)+24, bh3=12+lines.length*17, hy= side? last.y+last.h-bh3 : last.y-8-bh3;
+        if(maxW>=80){ this._genHint={x:x0,y:hy,w:bw3,h:bh3}; c.fillStyle='rgba(25,15,45,0.92)'; rr(c,x0,hy,bw3,bh3,9); c.fill(); c.strokeStyle='#ffd54a'; c.lineWidth=1.5; rr(c,x0,hy,bw3,bh3,9); c.stroke();
+          c.fillStyle='#ffd54a'; c.textAlign='left'; lines.forEach((s,i)=>c.fillText(s,x0+12,hy+18+i*17)); c.textAlign='center'; }
+        const h=g.at; if(h){ const sc=this.scale||1, sx=(h.x-this.camX)*sc, sy=(h.y-(this.camY||0))*sc; c.strokeStyle='#ffd54a'; c.lineWidth=3; c.setLineDash([8,6]); c.beginPath(); c.arc(sx,sy-30*sc,Math.max(26,80*sc),0,7); c.stroke(); c.setLineDash([]); } } }
+    else this.genPick=null;
+    // 🏳️ thẻ quốc gia (chạm vào quân / cứ điểm nước khác khi không chọn gì)
+    const I=this.infoC; if(I&&(this.sel||this.selA||this.menu||this.rallyOpen||this.rallyPick||this.over||performance.now()-I.t>7000)) this.infoC=null;
+    if(this.infoC){ const lines=this.natLines(I.ref,I.kind); if(!lines){ this.infoC=null; return; }
+      const up=L.narrow&&L.vh>L.vw, x0= up? L.X0+10 : L.amb.x+L.amb.w+10, bottom= up? L.rally.y-8 : L.Y1-10, maxW=Math.min(560,L.X1-66-x0-20);
+      if(maxW<140) return; const f1=bwFit(c,lines[0],maxW,800,16,11), w1=c.measureText(lines[0]).width; c.font=`700 12px ${FONT}`; const rest=[]; for(const q of lines.slice(1)) rest.push(...bwWrap(c,q,maxW,2)); let w2=0; for(const q of rest) w2=Math.max(w2,c.measureText(q).width);
+      const bw3=Math.ceil(Math.max(w1,w2))+24, bh3=14+20+rest.length*16, by3=bottom-bh3; this._infoBox={x:x0,y:by3,w:bw3,h:bh3};
+      const col= I.ref.owner===2? '#b9b29c' : BW.facPal(I.ref.owner).color;
+      c.fillStyle='rgba(25,15,45,0.9)'; rr(c,x0,by3,bw3,bh3,10); c.fill(); c.strokeStyle=col; c.lineWidth=2.5; rr(c,x0,by3,bw3,bh3,10); c.stroke();
+      c.fillStyle=col; rr(c,x0,by3,8,bh3,4); c.fill();
+      c.textAlign='left'; c.font=`800 ${f1}px ${FONT}`; c.fillStyle='#ffe9c9'; c.fillText(lines[0],x0+14,by3+21);
+      c.font=`700 12px ${FONT}`; c.fillStyle='#d6d0ee'; rest.forEach((q,i)=>c.fillText(q,x0+14,by3+38+i*16)); c.textAlign='center'; } }; }
+// nội dung thẻ quốc gia
+BigWar.prototype.natLines=function(ref,kind){ const F=this.localFid, o=ref.owner; if(o==null||o===F) return null;
+  const isN=kind==='node', vis= isN? this.visNow(ref) : true;
+  if(o===2){ const c= vis? bwN(ref.count) : ref.known? '~'+bwN(ref.known.count) : '?'; return [`🏳️ Neutral ${ref.eco==='farm'? 'farm' : ref.eco? 'training ground' : ref.camp? 'camp' : 'village'} · no nation`, `👥 ${c} troops · take it to make it yours`]; }
+  const cv=this.civOf(o), nm=this.natName(o), civ= cv&&this.facName&&this.facName[o]&&!this.cfg.mp? ` (${cv.name})` : '';
+  const rel= this.allied(F,o)? '🤝 your ally' : (this.natAtWar&&this.natAtWar(F,o))? '⚔️ fighting you now' : this.cfg.mp? '⚔️ rival player' : '⚔️ enemy';
+  let camps=0, posts=0; for(const n of this.nodes){ if(n.owner!==o) continue; if(n.camp) camps++; else posts++; }
+  const t= isN? (vis? ref.type : ref.known? ref.known.type : null) : ref.type, cnt= isN? (vis? bwN(ref.count) : ref.known? '~'+bwN(ref.known.count) : '? (hidden — scout it)') : bwN(ref.count);
+  const l2= isN? `${ref.capOf===o? '👑 Capital' : ref.camp? '⛺ Camp' : '🏘️ Post'} · 👥 ${cnt}${t&&UNIT[t]? ' · '+UNIT[t].emoji+' '+bwTypeName(t,1) : ''}`
+              : `${UNIT[t]? UNIT[t].emoji+' '+bwTypeName(t,1) : '⚔️ Army'} ×${cnt}`+(()=>{ const to= ref.to>=0? this.nodes[ref.to] : ref.hunt; if(!to) return ''; return ' · → '+(to.owner===F? (to.camp? 'YOUR camp' : 'your post') : to.count!=null&&to.id==null? 'chasing an army' : to.owner===o? 'home' : to.owner===2? 'a neutral village' : this.natName(to.owner)); })();
+  const l3=`🏰 ${camps} camp${camps===1?'':'s'} · ${posts} post${posts===1?'':'s'}`+(cv&&cv.sig&&UNIT[cv.sig]? ` · ⭐ elite ${UNIT[cv.sig].emoji} ${bwTypeName(cv.sig,1)}` : '')+(cv&&cv.ter? ` · strong on ${BW.terIcon[cv.ter]||''} ${BW.terName[cv.ter]||cv.ter}` : '');
+  return [`${cv? cv.icon : '🏳️'} ${nm}${civ} · ${rel}`, l2, l3]; };
+BigWar.prototype.natShort=function(o){ if(o==null||o===this.localFid) return ''; if(o===2) return '🏳️ Neutral'; const cv=this.civOf(o); return `${cv? cv.icon : '🏳️'} ${this.natName(o)}${cv&&this.facName&&this.facName[o]&&!this.cfg.mp? ' ('+cv.name+')' : ''} · ${this.allied(this.localFid,o)? 'ally' : 'enemy'}`; };
+// ---------- chạm ----------
+{ const TS=BigWar.prototype.tapScreen, TP=BigWar.prototype.tap;
+  BigWar.prototype.tapScreen=function(sx,sy){ const hit=(r,p=0)=>r&&sx>=r.x-p&&sx<=r.x+r.w+p&&sy>=r.y-p&&sy<=r.y+r.h+p;
+    if(this._genBtns&&!(this.tut&&!this.tut.done)) for(const r of this._genBtns){ if(!hit(r,4)) continue;   /* chạm lệch mép vài điểm ảnh vẫn tính */ const g=r.g; audio.click();
+      if(this.genPick===g){ this.genPick=null; if(g.at) this.jumpTo(g.at.x,g.at.y,1.6); }   /* chạm lần nữa: nhảy tới chỗ tướng đang ở */
+      else { this.genPick=g; this.menu=null; this.sel=null; this.selA=null; this.selG=null; this.infoC=null; }
+      return true; }
+    if(this.genPick&&hit(this._genHint)){ const g=this.genPick; this.genPick=null; if(g.at) this.jumpTo(g.at.x,g.at.y,1.6); return true; }
+    if(this.infoC&&hit(this._infoBox)){ const r=this.infoC.ref; this.infoC=null; this.jumpTo(r.x,r.y,1.6); return true; }
+    return TS.call(this,sx,sy); };
+  BigWar.prototype.tap=function(wx,wy){ const F=this.localFid; if(this._asRemote!=null) return TP.call(this,wx,wy);   /* lệnh của người chơi khác (chủ phòng chạy hộ) */
+    if(this.genPick&&!this.over){ const g=this.genPick; this.genPick=null;
+      let bA=null,bAd=1e9; for(const a of this.armies){ if(a.done||a.count<=0||a.owner!==F) continue; const nU= a.count<80?2 : a.count<300?3 : a.count<800?5 : a.count<2000?7 : a.count<5000?9 : 12, d=hyp(a.x-wx,(a.y-28)-wy); if(d<72+nU*3&&d<bAd){ bAd=d; bA=a; } }
+      let bN=null,bd=1e9; for(const n of this.nodes){ if(n.owner!==F) continue; const d=hyp(n.x-wx,n.y-wy); if(d<95&&d<bd){ bd=d; bN=n; } }
+      const h= bA&&(!bN||bAd<=bd*1.25+10)? bA : bN;
+      if(!h){ this.texts.push({x:wx,y:wy-40,s:'🎖️ Not one of your armies or posts — cancelled',col:'#cde6ff',t:0,max:1.4}); return; }
+      if(g.cd>0){ this.texts.push({x:wx,y:wy-40,s:`🎖️ ${g.name} is still riding — ready in ${Math.ceil(g.cd)}s`,col:'#ffd54a',t:0,max:1.6}); return; }
+      if(h===g.at){ this.texts.push({x:wx,y:wy-40,s:`🎖️ ${g.name} is already here`,col:'#ffd54a',t:0,max:1.4}); return; }
+      this.genAssign(g,h); return; }
+    const pre= !this.sel&&!this.selA&&!this.menu&&!this.rallyPick&&!this.over? this.pickForeign(wx,wy) : null;
+    this.infoC=null; const r=TP.call(this,wx,wy);
+    if(pre&&!this.sel&&!this.selA&&!this.menu&&!this.focusB) this.infoC={ref:pre.ref,kind:pre.kind,t:performance.now()};
+    const m=this.menu; if(m&&!m.who){ const tg=m.tgtArmy||m.tgtNode; if(tg&&tg.owner!==F){ const w=this.natShort(tg.owner); if(w) m.who=w; } }
+    return r; };
+  BigWar.prototype.pickForeign=function(wx,wy){ const F=this.localFid; let best=null,bd=1e9; for(const n of this.nodes){ const d=hyp(n.x-wx,n.y-wy); if(d<95&&d<bd){ bd=d; best=n; } }
+    let bA=null,bAd=1e9; for(const a of this.armies){ if(a.done||a.count<=0) continue; if(a.owner!==F&&!this.visAt(a.x,a.y)) continue; const nU= a.count<80?2 : a.count<300?3 : a.count<800?5 : a.count<2000?7 : a.count<5000?9 : 12, d=hyp(a.x-wx,(a.y-28)-wy); if(d<72+nU*3&&d<bAd){ bAd=d; bA=a; } }
+    if(bA&&(!best||bAd<=bd*1.25+10)) return bA.owner!==F? {ref:bA,kind:'army'} : null;
+    return best&&best.owner!==F? {ref:best,kind:'node'} : null; }; }
+// ô HUD mới cho bài kiểm tra bố cục
+{ const HR=BigWar.prototype.hudRects; BigWar.prototype.hudRects=function(){ const R=HR.call(this); (this._genBtns||[]).forEach((r,i)=>R['tướng '+(i+1)]={x:r.x,y:r.y,w:r.w,h:r.h}); if(this._genHint) R['gợi ý giao tướng']=this._genHint; if(this._infoBox) R['thẻ quốc gia']=this._infoBox; return R; }; }
 
 // ---- 10_p2p.js
 // ============ 📶 P2P 2 NGƯỜI — WebRTC, chủ phòng cầm trịch (host-authoritative) ============

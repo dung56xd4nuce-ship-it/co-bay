@@ -1,45 +1,59 @@
-# Store Listing Kit — Loan The Meme
+# Google Play listing — Loan The Meme (v7.0)
 
-## App name (30 chars max, Google Play)
+## App name (max 30)
 Loan The Meme: Chibi War
 
-## Short description (80 chars)
-Chibi RTS: fog of war, ambushes, sieges, supply lines & 37-nation Warlords mode.
+## Short description (max 80)
+Chibi strategy war: fog of war, ambushes, sieges and 8-player Wi-Fi battles.
 
-## Full description (Google Play / App Store)
-Command your meme legion in a chibi war for the ages!
+## Full description (max 4000)
+Command your chibi legion and unite the realm!
 
-Loan The Meme is a tap-to-command, real-time strategy game built for one thumb and big brains:
+Loan The Meme is a tap-to-command real-time strategy game made for phones. Pick an army, tap a target, and out-think your rivals.
 
-⚔️ REAL BATTLE TACTICS — spears counter cavalry, archers shred infantry, shields block arrows. Terrain flips every matchup: cavalry rules the plains, infantry owns the forests and mountains.
-🌫️ FOG OF WAR — enemy numbers stay hidden until your scouts reveal them. Send riders, expose ambushes, strike where they're weak.
-🪤 AMBUSHES ×2–×10 — hide armies in forests, valleys and river fords. One devastating spring per trap.
-🌾 SUPPLY LINES — every army eats. Raid granaries, loot the defeated, besiege fortresses and starve them out.
-🏰 SIEGES — surround a citadel to cut its supplies, or storm the walls head-on.
-🗺️ 40 HANDCRAFTED MAPS — 20 per mode, with roads, rivers crossable only at fords, and randomized headquarters.
-🌏 BATTLE ROYALE — 34 AI warlords fight each other in real time. Conquer a capital and its whole nation defects to you. Survive to the end!
-📶 P2P DUELS — battle a friend device-to-device over Wi-Fi. No accounts, no servers.
-📵 100% OFFLINE — no ads, no tracking, no internet required (except optional P2P).
+⚔️ REAL TACTICS — spears stop cavalry, archers punish infantry, shields block arrows. Terrain changes every fight: cavalry rules the plains, infantry owns forests and mountains.
+🌫️ FOG OF WAR — enemy numbers stay hidden until your scouts reveal them.
+🪤 AMBUSHES — hide armies in forests, valleys and river fords and strike for massive damage.
+🌾 SUPPLY LINES — every army has to eat. Raid granaries, besiege fortresses and starve them out.
+🏰 SIEGES — surround a stronghold to cut its supplies, or storm the walls.
+🚩 RALLY ORDERS — gather your whole realm to one point with a single flag.
 
-Easy to learn, ruthless to master. The warring states won't unify themselves!
+THREE WAYS TO PLAY
+• 1 vs 1 Campaign — ten stages against a boss that gets smarter every stage.
+• Conquest — start as one tribe among many, win the civil war, then face the great powers.
+• Daily and weekly challenges with coin rewards.
 
-## Keywords (App Store, 100 chars)
-rts,strategy,war,chibi,offline,ambush,siege,battle royale,fog of war,tactics,army,medieval
+🎖️ REAL GENERALS FROM HISTORY — more than 240 commanders across dozens of civilizations, each with a talent that grows as they fight.
+🎒 ARMORY — supplies, forge upgrades and decorations earned by playing.
+
+👥 MULTIPLAYER, NO SERVER — 2 to 8 players on the same Wi-Fi or phone hotspot. Create a room, friends join, add computer players, and fight to be the last nation standing. No account and no Internet needed.
+
+📵 PLAY OFFLINE — no ads, no in-app purchases, no tracking.
+
+Easy to learn, hard to master. The realm will not unite itself!
 
 ## Category
-Games > Strategy (secondary: Casual)
+Game → Strategy
 
-## Content rating guidance (IARC / App Store)
-- Cartoon violence (mild, no blood, no gore): Google Play likely **Everyone 10+ / PEGI 7**, App Store **9+**.
-- No ads, no in-app purchases, no user-generated content, no data collection. P2P uses direct connection with manually exchanged codes (declare "Users can interact" = limited, with people they know).
+## Tags
+Strategy, Real-time strategy, Offline, Multiplayer
 
-## Data safety form (Google Play)
-- Data collected: **None**. Data shared: **None**. Encrypted in transit: N/A. Deletion: N/A (local only).
+## Contact details
+Email: (developer email) · Website: https://github.com/dung56xd4nuce-ship-it/co-bay
 
-## Screenshots to capture (landscape, 16:9)
-1. Battle zoomed-in with troops clashing and damage numbers.
-2. Ambush springing on a marching column in the forest.
-3. A siege ring around a citadel (⛓️ + encirclement arc).
-4. Battle-royale map with 34 colored nations.
-5. Scout revealing an enemy camp through fog.
-6. P2P connect screen + two devices battling.
+## Privacy policy URL
+https://github.com/dung56xd4nuce-ship-it/co-bay/blob/loan-the-meme/docs/PRIVACY_POLICY.md
+
+## App content answers
+- Ads: No
+- App access: all features available without login
+- Content rating questionnaire: Game → Strategy; violence: cartoon/fantasy, mild, no blood; no sexual content, no profanity, no drugs, no gambling; users can interact: yes, only with people on the same local network (names only, no chat); does not share location; no digital purchases
+- Target audience: 13 and over (not designed for children)
+- News app: No · Health: No · Financial features: None · Government app: No
+- Data safety: collects no user data, shares no user data
+- Advertising ID: not used
+
+## Graphics
+- Icon 512×512: store/icon-512.png
+- Feature graphic 1024×500: store/feature-1024x500.png
+- Phone screenshots 1920×1080: store/screenshot-1..7.png

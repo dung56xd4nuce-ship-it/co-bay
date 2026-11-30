@@ -273,7 +273,7 @@ function setupMenus(){
   const max=Math.max(1,Math.min(40,save.max||1)); $('bPlay').textContent= max>1? `▶ Play Stage ${max}` : '▶ Play Stage 1';
   $('bPlay').onclick=()=>{ audio.init(); startLevel(Math.max(1,Math.min(40,save.max||1))); };
   $('bMini').onclick=()=>{ audio.init(); startLevel('mini'); };
-  $('bBW').onclick=()=>{ audio.init(); if(needTut()){ startTutorial(); return; } refreshContinue(); modeBtn('bChal','cal','CHALLENGES',chalSub()); $('bossPick').classList.remove('hidden'); };
+  $('bBW').onclick=()=>{ audio.init(); if(needTut()){ startTutorial(); return; } refreshContinue(); modeBtn('bChal','cal','CHALLENGES',chalSub()); genPickRow(); $('bossPick').classList.remove('hidden'); };
   $('bTut').onclick=()=>{ audio.init(); startTutorial(); };
   { const cl=campCleared(), cur=Math.min(CAMP_N,cl+1); modeBtn('bBoss1v1','swords','1 vs 1 CAMPAIGN', cl>=CAMP_N? 'All 10 stages cleared — replay any stage' : `Stage ${cur} of ${CAMP_N} · ${cl} cleared`); modeBtn('bChal','cal','CHALLENGES',chalSub()); }
   $('bBoss1v1').onclick=()=>{ audio.click(); $('bossPick').classList.add('hidden'); Campaign.open(); };
@@ -300,7 +300,7 @@ function setupMenus(){
     ask(bw.royale? 'Restart Warlords from the beginning?' : 'Restart this battle?', bw.royale? 'Your current conquest will be lost.' : 'Progress in this battle will be lost.', '↻ Restart', bwRestart); };
   $('bLevels').onclick=()=>{ audio.init(); buildLevels(); showScreen('levels'); };
   $('bHelp').onclick=()=>{ audio.init(); G.helpFrom='menu'; showScreen('help'); };
-  document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{ const arm=['forge','gear','decor','gens'], inArm=arm.some(i=>!$(i).classList.contains('hidden')); if(inArm && G.forgeFrom==='campaign'){ arm.forEach(i=>$(i).classList.add('hidden')); Campaign.open(); return; } if(inArm && G.forgeFrom==='result'){ arm.forEach(i=>$(i).classList.add('hidden')); $('result').classList.remove('hidden'); return; } if(G.helpFrom==='pause'){ G.helpFrom=null; $('help').classList.add('hidden'); $('pause').classList.remove('hidden'); } else showScreen('menu'); });
+  document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{ const arm=['forge','gear','decor','gens'], inArm=arm.some(i=>!$(i).classList.contains('hidden')); if(inArm && G.forgeFrom==='campaign'){ arm.forEach(i=>$(i).classList.add('hidden')); Campaign.open(); return; } if(inArm && G.forgeFrom==='boss'){ arm.forEach(i=>$(i).classList.add('hidden')); genPickRow(); $('bossPick').classList.remove('hidden'); return; } if(inArm && G.forgeFrom==='result'){ arm.forEach(i=>$(i).classList.add('hidden')); $('result').classList.remove('hidden'); return; } if(G.helpFrom==='pause'){ G.helpFrom=null; $('help').classList.add('hidden'); $('pause').classList.remove('hidden'); } else showScreen('menu'); });
   $('tc').onclick=()=>{ if(G.world&&G.ren){ const d=G.world.drum; G.ren.centerOn(d.x,d.y); } };
   $('bPause').onclick=()=>{ audio.init(); pause(true); };
   $('bResume').onclick=()=>bwSetPause(false);
@@ -315,7 +315,8 @@ function setupMenus(){
   $('bRForge').onclick=()=>{ audio.init(); audio.click(); G.forgeFrom='result'; $('result').classList.add('hidden'); renderGear(); $('gear').classList.remove('hidden'); };   // 🪙 Armory từ màn kết quả
   $('bGear').onclick=()=>{ audio.init(); audio.click(); G.forgeFrom='menu'; openGear(); };
   $('bAch').onclick=()=>{ audio.init(); audio.click(); $('menu').classList.add('hidden'); Ach.open(); };   /* 🏆 (6.0) */
-  $('bChal').onclick=()=>{ audio.click(); $('bossPick').classList.add('hidden'); Chal.open(); };   /* 📅 (6.0) */
+  $('bChal').onclick=()=>{ audio.click(); $('bossPick').classList.add('hidden'); Chal.open(); };
+  $('bGenPick').onclick=()=>{ audio.click(); G.forgeFrom='boss'; G.genCiv=save.civ; $('bossPick').classList.add('hidden'); ['gear','forge','decor'].forEach(s=>$(s).classList.add('hidden')); renderGens(); $('gens').classList.remove('hidden'); };   /* 🎖️ (7.1) chọn tướng ngay từ hộp BATTLE */   /* 📅 (6.0) */
   const armTab=(id)=>{ audio.click(); ['gear','forge','decor','gens'].forEach(s=>$(s).classList.toggle('hidden',s!==id)); if(id==='gear') renderGear(); else if(id==='forge') renderForge(); else if(id==='gens') renderGens(); else renderDecor(); };
   document.querySelectorAll('[data-armtab]').forEach(b=>{ if(!b.disabled) b.onclick=()=>armTab(b.dataset.armtab); });   /* 🎖️ (6.0) thẻ Tướng lĩnh trong Kho */
   $('bToDecor').onclick=()=>armTab('decor'); $('bToDecor2').onclick=()=>armTab('decor'); $('bDecGear').onclick=()=>armTab('gear'); $('bDecForge').onclick=()=>armTab('forge');
@@ -377,6 +378,9 @@ function genState(){ const g=save.gen||(save.gen={own:{},on:{},slot2:0}); if(!g.
   if(!g.on||Array.isArray(g.on)||typeof g.on!=='object') g.on={};
   for(const c of Object.keys(g.on)) g.on[c]=(Array.isArray(g.on[c])? g.on[c] : []).filter(id=>BW_HERO[id]&&BW_HERO[id].civ===c&&g.own[id]!=null).slice(0,g.slot2? 2 : 1);
   if(ref){ save.xu=(save.xu||0)+ref; G.genRefund=(G.genRefund||0)+ref; save.genRefund=(save.genRefund||0)+ref; Save.set(save); } return g; }
+function genPickRow(){ const c0=G.genCiv||save.civ, civ=BW_HEROES_OF[c0]? c0 : 'daiviet', P=genPack(civ), cv=BW_CIV[civ]||{}, im=$('genPickImg'), tx=$('genPickTxt'); if(!im||!tx) return;
+  im.innerHTML=P.map(p=>BW_HERO[p.id]? `<img alt="" src="${genPortrait(BW_HERO[p.id],76)}">` : '').join('');
+  tx.textContent= P.length? `${cv.icon||''} ${P.map(p=>(BW_HERO[p.id]||{}).name+' · Lv '+p.lv).join(' & ')}` : `${cv.icon||''} ${cv.name||''}: none chosen yet — recruit with coins`; }
 function genPack(civ){ const g=genState(); return (g.on[civ]||[]).map(id=>({id,lv:BW.genLevel(g.own[id])})); }
 const GEN_IMG={};
 function genPortrait(H,sz){ const k=H.id+':'+sz; if(GEN_IMG[k]) return GEN_IMG[k]; const D=BW_GEN_BY[H.skill], cv=BW_CIV[H.civ]||{}, c=document.createElement('canvas'); c.width=c.height=sz; const x=c.getContext('2d');
