@@ -16,11 +16,13 @@ function pct(v){ return '+'+Math.round(v*100)+'%'; }
 const BW_GEN_BY={}; for(const g of BW_GENERALS) BW_GEN_BY[g.id]=g;
 BW.genXP=[0,5,12,22,35];   /* kinh nghiệm cần để lên cấp 2,3,4,5 */
 BW.genSlot2=400;           /* mở ô tướng thứ 2 */
+BW.genSlotMax=5; BW.genSlotCost=[0,0,400,800,1300,2000];   /* (7.2) mở thêm ô tướng 3, 4, 5 */
+BW.genSlots=(g)=>Math.min(BW.genSlotMax,Math.max(g&&g.slots|0, g&&g.slot2? 2 : 1));
 BW.genLevel=function(xp){ let l=1; for(let i=1;i<BW.genXP.length;i++) if((xp|0)>=BW.genXP[i]) l=i+1; return l; };
 // gắn tướng vào ván: list = [{id,lv}]
 // gắn tướng vào ván: list = [{id: mã tướng có thật (BW_HERO), lv}] — chỉ tướng của đúng nền văn minh ta đang chơi (lọc ở genPack)
 BigWar.prototype.genSetup=function(list){ this.gens=[]; this.genK={}; if(!list||(this.cfg&&(this.cfg.p2p||this.cfg.tut))) return;
-  for(const g of list){ const H=typeof BW_HERO!=='undefined'&&BW_HERO[g.id], D=H&&BW_GEN_BY[H.skill]; if(!D||this.gens.length>=2||this.gens.some(x=>x.id===g.id)) continue;
+  for(const g of list){ const H=typeof BW_HERO!=='undefined'&&BW_HERO[g.id], D=H&&BW_GEN_BY[H.skill]; if(!D||this.gens.length>=BW.genSlotMax||this.gens.some(x=>x.id===g.id)) continue;
     const lv=Math.max(1,Math.min(5,g.lv|0)); this.gens.push({id:g.id,skill:H.skill,name:H.name,lv}); this.genK[H.skill]= H.skill==='guide'? Math.max(this.genK.guide||0,D.val(lv)) : (this.genK[H.skill]||0)+D.val(lv); }   /* hai tướng cùng tài năng: cộng dồn (Dẫn đường lấy cấp cao hơn) */
   const K=this.genK;
   if(K.recruiter) this.L.grow*=1+K.recruiter;

@@ -9,7 +9,7 @@ BW.genMoveCd=20;
 BigWar.prototype.genPlace=function(){ const F=this.localFid, cap=this.nodes.find(n=>n.capOf===F&&n.owner===F)||this.nodes.find(n=>n.camp&&n.owner===F)||this.nodes.find(n=>n.owner===F);
   for(const g of this.gens){ g.at=cap||null; g.cd=0; }
   this.genSync();
-  if(this.gens.length&&cap) this.note('🎖️ '+this.gens.map(g=>g.name).join(' & ')+(this.gens.length>1? ' wait' : ' waits')+' at your capital — tap '+(this.gens.length>1? 'a portrait' : 'the portrait')+' (bottom left), then an army to give command',cap.x,cap.y,'🎖️'); };
+  if(this.gens.length&&cap) this.note('🎖️ '+this.gens.map(g=>g.name).join(' & ')+(this.gens.length>1? ' wait' : ' waits')+' at your capital — tap 🎖️ (bottom left), pick '+(this.gens.length>1? 'a general' : 'him')+', then tap an army to give command',cap.x,cap.y,'🎖️'); };
 // ghi lại trên từng nơi đóng quân: _gb = hiệu lực tài năng, _gl = danh sách mã tướng (chỉ số và chuỗi — lưu ván an toàn)
 BigWar.prototype.genSync=function(){ for(const n of this.nodes) if(n._gb||n._gl){ n._gb=null; n._gl=null; } for(const a of this.armies) if(a._gb||a._gl){ a._gb=null; a._gl=null; }
   for(const g of this.gens||[]){ const h=g.at; if(!h) continue; const D=BW_GEN_BY[g.skill]; if(!D) continue; const v=D.val(g.lv);
@@ -30,6 +30,12 @@ BigWar.prototype.genSweep=function(){ if(!this.gens||!this.gens.length) return; 
     if(to===h) continue; g.at=to; ch=true;
     if(lost&&to) this.note(`🎖️ ${g.name} escaped and fell back to ${this.genName(to)}`,to.x,to.y,'🎖️'); }
   if(ch) this.genSync(); };
+// (7.2) cứ điểm có tướng xuất quân: đạo quân mang đi từ nửa số quân trở lên thì tướng đi theo (Thủ thành chỉ đi khi trại trống hẳn).
+{ const SD=BigWar.prototype.send; BigWar.prototype.send=function(from,to,opt){ const top=!this._sending, F=this.localFid, hasG=top&&from&&from._gl&&from._gl.length&&from.owner===F&&from.id!=null&&this.nodes[from.id]===from&&this.gens;
+    const before= hasG? from.count : 0, r=SD.call(this,from,to,opt);
+    if(hasG&&r&&this._lastSent&&this._lastSent.length){ let tot=0, big=null; for(const a of this._lastSent){ tot+=a.count; if(!big||a.count>big.count) big=a; }
+      if(big&&tot>=before*0.5-0.5){ let mv=0; for(const g of this.gens){ if(g.at!==from) continue; if(g.skill==='warden'&&from.count>0) continue; g.at=big; mv++; } if(mv) this.genSync(); } }
+    return r; }; }
 BigWar.prototype.genAssign=function(g,h){ if(!g||!h||h===g.at) return false; g.at=h; g.cd=BW.genMoveCd; this.genSync(); const D=BW_GEN_BY[g.skill];
   const where=h.id!=null&&this.nodes[h.id]===h? (h.camp? 'holds this camp' : 'holds this post') : 'now leads this army', lim= D.at==='post'&&!(h.id!=null&&this.nodes[h.id]===h)? ' (his Defence talent only works in a camp or post)' : D.at==='realm'? ' (his talent works for the whole realm)' : '';
   this.texts.push({x:h.x,y:h.y-110,s:`🎖️ ${g.name} ${where}${lim}`,col:'#ffd54a',t:0,max:2.4,big:1}); audio.order&&audio.order(); return true; };
@@ -47,35 +53,51 @@ BigWar.prototype.genAssign=function(g,h){ if(!g||!h||h===g.at) return false; g.a
 BW._gImg={};
 BW.genImg=function(id){ let im=BW._gImg[id]; if(im) return im.complete&&im.naturalWidth? im : null; const H=typeof BW_HERO!=='undefined'&&BW_HERO[id]; if(!H||typeof genPortrait!=='function') return null;
   im=BW._gImg[id]=new Image(); try{ im.src=genPortrait(H,96); }catch(e){} return im.complete&&im.naturalWidth? im : null; };
-function bwGenBadge(c,x,y,r,ids,tm){ ids.forEach((id,i)=>{ const cx=x-i*r*1.3, im=BW.genImg(id), H=BW_HERO[id]||{};
+function bwGenBadge(c,x,y,r,ids0,tm){ const more=ids0.length>2? ids0.length-1 : 0, ids= more? ids0.slice(0,1) : ids0;   /* (7.2) quá 2 tướng một chỗ: 1 chân dung + số */
+  if(more){ const cx=x-r*1.85; c.fillStyle='#e8453c'; c.beginPath(); c.arc(cx,y,r*0.8,0,7); c.fill(); c.strokeStyle='#ffd54a'; c.lineWidth=Math.max(2,r*0.14); c.stroke(); c.fillStyle='#fff'; c.font=`800 ${Math.round(r*0.9)}px "Baloo 2",system-ui`; c.textAlign='center'; c.fillText('+'+more,cx,y+r*0.32); }
+  ids.forEach((id,i)=>{ const cx=x-i*r*1.3, im=BW.genImg(id), H=BW_HERO[id]||{};
     c.save(); c.globalAlpha=0.35; c.fillStyle='#000'; c.beginPath(); c.arc(cx+2,y+3,r,0,7); c.fill(); c.restore();
     if(im) c.drawImage(im,cx-r,y-r,r*2,r*2); else { c.fillStyle='#3b2a14'; c.beginPath(); c.arc(cx,y,r,0,7); c.fill(); c.font=`${Math.round(r*1.1)}px system-ui`; c.textAlign='center'; c.fillText('🎖️',cx,y+r*0.4); }
     c.strokeStyle='#ffd54a'; c.lineWidth=Math.max(2,r*0.16); c.beginPath(); c.arc(cx,y,r,0,7); c.stroke(); }); }
 { const DA=BigWar.prototype.drawArmy, DN=BigWar.prototype.drawNode;
   BigWar.prototype.drawArmy=function(c,a,tm){ DA.call(this,c,a,tm); if(a._gl&&a._gl.length&&a.owner===this.localFid){ const r=Math.max(22,16/(this.scale||1)); bwGenBadge(c,a.x-62-r,a.y-34-r,r,a._gl,tm); } };   /* chân dung luôn ≥ 32 điểm ảnh trên màn hình, kể cả khi thu nhỏ bản đồ */
   BigWar.prototype.drawNode=function(c,n,tm){ DN.call(this,c,n,tm); if(n._gl&&n._gl.length&&n.owner===this.localFid){ const r=Math.max(n.camp? 26 : 22,16/(this.scale||1)); bwGenBadge(c,n.x+(n.camp? 44 : 22)+r,n.y-(n.camp? 66 : 40)-r,r,n._gl,tm); } }; }
-// ---------- hàng chân dung tướng (góc trái dưới, cạnh nút 📣 và 🎒) ----------
+// ---------- (7.2) NÚT TƯỚNG GỌN: 1 ô 🎖️ cạnh 📣/🎒; chạm mở bảng danh sách tướng (chân dung · tên · đang ở đâu · 📍 tìm) ----------
+function bwClip(c,t,w,wt,fs,mn){ bwFit(c,t,w,wt,fs,mn); if(c.measureText(t).width<=w) return t; let u=t; while(u.length>1&&c.measureText(u+'…').width>w) u=u.slice(0,-1); return u+'…'; }   /* vừa khung: thu nhỏ chữ, vẫn dài thì cắt dấu ba chấm */
 BigWar.prototype.genBarOn=function(){ return !!(this.gens&&this.gens.length&&!this.over&&!this.rallyOpen&&!this.rallyPick&&!this.gearOpen&&!this._retreatBtn&&!(this.tut&&!this.tut.done)); };
-BigWar.prototype.genBtnRects=function(L){ const R=L.rally, n=(this.gens||[]).length; let x=R.x+R.w+8; if(this.gearHudOn&&this.gearHudOn()) x+=R.w+8; const out=[];
-  for(let i=0;i<n;i++) out.push({x:x+i*(R.w+8),y:R.y,w:R.w,h:R.h,g:this.gens[i]}); return out; };
+BigWar.prototype.genBtnRect=function(L){ const R=L.rally; let x=R.x+R.w+8; if(this.gearHudOn&&this.gearHudOn()) x+=R.w+8; return {x,y:R.y,w:R.w,h:R.h}; };
+BigWar.prototype.genWhere=function(g){ const h=g.at; if(!h) return 'in exile';
+  if(h.id!=null&&this.nodes[h.id]===h) return h.capOf===this.localFid? 'at your capital' : h.camp? 'holding a camp' : h.eco? 'at a training ground' : 'holding a post';
+  return `leading ${bwN(h.count)} ${bwTypeName(h.type,h.count)}`; };
+BigWar.prototype.genPanelRects=function(L,b){ const n=this.gens.length, rh=54, w=Math.min(320,L.X1-66-L.X0-20), x=Math.max(L.X0+10,Math.min(b.x,L.X1-66-w-10)), h=n*rh+12, y=Math.max(L.Y0+70,b.y-8-h); const rows=[];   /* máy dọc hẹp: bảng dịch sang trái cho đủ rộng */
+  for(let i=0;i<n;i++){ const ry=y+6+i*rh; rows.push({x,y:ry,w:w-50,h:rh-4,g:this.gens[i]}); rows[i].find={x:x+w-48,y:ry+3,w:42,h:rh-10,g:this.gens[i]}; }
+  return {box:{x,y,w,h},rows}; };
 { const DH=BigWar.prototype.drawHud;
-  BigWar.prototype.drawHud=function(c,vw,vh,tm){ DH.call(this,c,vw,vh,tm); const L=this._L; this._genBtns=null; this._genHint=null; this._infoBox=null; if(!L) return;
+  BigWar.prototype.drawHud=function(c,vw,vh,tm){ DH.call(this,c,vw,vh,tm); const L=this._L; this._genBtn=null; this._genPanel=null; this._genHint=null; this._infoBox=null; if(!L) return;
     const FONT='"Baloo 2",system-ui';
-    if(this.genBarOn()){ const rs=this.genBtnRects(L); this._genBtns=rs;
-      for(const r of rs){ const g=r.g, pick=this.genPick===g, cx=r.x+r.w/2, cy=r.y+r.h/2, rad=r.w/2;
-        c.fillStyle= pick? 'rgba(255,213,74,0.95)' : 'rgba(30,24,54,0.85)'; rr(c,r.x,r.y,r.w,r.h,24); c.fill();
-        const im=BW.genImg(g.id); c.globalAlpha= g.at? 1 : 0.4; if(im) c.drawImage(im,r.x+3,r.y+3,r.w-6,r.h-6); else { c.font='24px system-ui'; c.textAlign='center'; c.fillText('🎖️',cx,cy+8); } c.globalAlpha=1;
-        c.strokeStyle= pick? '#fff' : '#ffd54a'; c.lineWidth= pick? 3+Math.sin(tm*8) : 2; rr(c,r.x,r.y,r.w,r.h,24); c.stroke();
-        if(g.cd>0){ c.strokeStyle='rgba(20,12,36,0.85)'; c.lineWidth=5; c.beginPath(); c.arc(cx,cy,rad-3,-Math.PI/2,-Math.PI/2+Math.PI*2*(g.cd/BW.genMoveCd)); c.stroke(); } }
-      if(this.genPick){ const g=this.genPick, last=rs[rs.length-1], side=L.X1-66-(last.x+last.w+10)-24>=170, x0= side? last.x+last.w+10 : L.X0+10, xR=L.X1-66, maxW=xR-x0-24;   /* máy dọc hẹp: dòng gợi ý nằm phía trên hàng nút */
-        const t=g.cd>0? `🎖️ ${g.name} is still riding — ready in ${Math.ceil(g.cd)}s` : `🎖️ Tap one of your armies or posts for ${g.name} to command · tap his portrait again to find him`;
-        let fs=15, lines=null; for(;fs>=12;fs--){ c.font=`800 ${fs}px ${FONT}`; if(c.measureText(t).width<=maxW){ lines=[t]; break; } }
-        if(!lines){ fs=12; c.font=`800 ${fs}px ${FONT}`; lines=bwWrap(c,t,Math.max(80,maxW),3); }
-        let tw=0; for(const s of lines) tw=Math.max(tw,c.measureText(s).width); const bw3=Math.ceil(tw)+24, bh3=12+lines.length*17, hy= side? last.y+last.h-bh3 : last.y-8-bh3;
-        if(maxW>=80){ this._genHint={x:x0,y:hy,w:bw3,h:bh3}; c.fillStyle='rgba(25,15,45,0.92)'; rr(c,x0,hy,bw3,bh3,9); c.fill(); c.strokeStyle='#ffd54a'; c.lineWidth=1.5; rr(c,x0,hy,bw3,bh3,9); c.stroke();
-          c.fillStyle='#ffd54a'; c.textAlign='left'; lines.forEach((s,i)=>c.fillText(s,x0+12,hy+18+i*17)); c.textAlign='center'; }
-        const h=g.at; if(h){ const sc=this.scale||1, sx=(h.x-this.camX)*sc, sy=(h.y-(this.camY||0))*sc; c.strokeStyle='#ffd54a'; c.lineWidth=3; c.setLineDash([8,6]); c.beginPath(); c.arc(sx,sy-30*sc,Math.max(26,80*sc),0,7); c.stroke(); c.setLineDash([]); } } }
-    else this.genPick=null;
+    if(this.genBarOn()){ const r=this.genBtnRect(L), g0=this.genPick||this.gens[0], cx=r.x+r.w/2, cy=r.y+r.h/2; this._genBtn=r;
+      c.fillStyle= this.genPick||this.genOpen? 'rgba(255,213,74,0.95)' : 'rgba(30,24,54,0.85)'; rr(c,r.x,r.y,r.w,r.h,24); c.fill();
+      const im=BW.genImg(g0.id); if(im) c.drawImage(im,r.x+3,r.y+3,r.w-6,r.h-6); else { c.font='24px system-ui'; c.textAlign='center'; c.fillText('🎖️',cx,cy+8); }
+      c.strokeStyle= this.genPick? '#fff' : '#ffd54a'; c.lineWidth= this.genPick? 3+Math.sin(tm*8) : 2; rr(c,r.x,r.y,r.w,r.h,24); c.stroke();
+      if(this.gens.length>1){ c.fillStyle='#e8453c'; c.beginPath(); c.arc(r.x+r.w-4,r.y+5,10,0,7); c.fill(); c.strokeStyle='#fff'; c.lineWidth=1.5; c.stroke(); c.font=`800 12px ${FONT}`; c.fillStyle='#fff'; c.textAlign='center'; c.fillText(String(this.gens.length),r.x+r.w-4,r.y+9.5); }
+      if(this.genOpen&&!this.genPick){ const P=this.genPanelRects(L,r); this._genPanel=P; const B=P.box;
+        c.fillStyle='rgba(25,15,45,0.95)'; rr(c,B.x,B.y,B.w,B.h,12); c.fill(); c.strokeStyle='#ffd54a'; c.lineWidth=2; rr(c,B.x,B.y,B.w,B.h,12); c.stroke();
+        for(const q of P.rows){ const g=q.g, im2=BW.genImg(g.id), D=BW_GEN_BY[g.skill]||{}; c.globalAlpha= g.at? 1 : 0.45;
+          if(im2) c.drawImage(im2,q.x+6,q.y+2,q.h-4,q.h-4); c.globalAlpha=1;
+          if(g.cd>0){ c.strokeStyle='rgba(255,213,74,0.9)'; c.lineWidth=3; c.beginPath(); c.arc(q.x+6+(q.h-4)/2,q.y+2+(q.h-4)/2,(q.h-4)/2,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-g.cd/BW.genMoveCd)); c.stroke(); }
+          const tx=q.x+q.h+8, tw=q.w-q.h-10; c.textAlign='left'; c.fillStyle='#ffe9c9'; c.fillText(bwClip(c,`${g.name} · Lv ${g.lv}`,tw,800,14,11),tx,q.y+19);
+          c.fillStyle='#cfc6ea'; const w2=`${D.icon||''} ${D.skill||''} · ${g.cd>0? 'riding '+Math.ceil(g.cd)+'s' : this.genWhere(g)}`; c.fillText(bwClip(c,w2,tw,700,12,10),tx,q.y+38);
+          const f=q.find, px=f.x+f.w/2, py=f.y+f.h/2-3; c.fillStyle='rgba(255,213,74,0.16)'; rr(c,f.x,f.y,f.w,f.h,10); c.fill();   /* nút ghim vị trí vẽ tay (không phụ thuộc phông emoji) */
+          c.fillStyle='#ffd54a'; c.beginPath(); c.arc(px,py-2,8,Math.PI*0.85,Math.PI*2.15); c.lineTo(px,py+12); c.closePath(); c.fill(); c.fillStyle='rgba(25,15,45,0.95)'; c.beginPath(); c.arc(px,py-2,3.2,0,7); c.fill(); c.textAlign='center'; } } }
+    else { this.genPick=null; this.genOpen=false; }
+    if(this.genPick){ const g=this.genPick, b=this._genBtn||this.genBtnRect(L), side=L.X1-66-(b.x+b.w+10)-24>=170, x0= side? b.x+b.w+10 : L.X0+10, xR=L.X1-66, maxW=xR-x0-24;
+      const t=`🎖️ Tap one of your armies or posts for ${g.name} to command · tap 🎖️ again to cancel`;
+      let fs=15, lines=null; for(;fs>=12;fs--){ c.font=`800 ${fs}px ${FONT}`; if(c.measureText(t).width<=maxW){ lines=[t]; break; } }
+      if(!lines){ fs=12; c.font=`800 ${fs}px ${FONT}`; lines=bwWrap(c,t,Math.max(80,maxW),3); }
+      let tw=0; for(const s2 of lines) tw=Math.max(tw,c.measureText(s2).width); const bw3=Math.ceil(tw)+24, bh3=12+lines.length*17, hy= side? b.y+b.h-bh3 : b.y-8-bh3;
+      if(maxW>=80){ this._genHint={x:x0,y:hy,w:bw3,h:bh3}; c.fillStyle='rgba(25,15,45,0.92)'; rr(c,x0,hy,bw3,bh3,9); c.fill(); c.strokeStyle='#ffd54a'; c.lineWidth=1.5; rr(c,x0,hy,bw3,bh3,9); c.stroke();
+        c.fillStyle='#ffd54a'; c.textAlign='left'; lines.forEach((s2,i)=>c.fillText(s2,x0+12,hy+18+i*17)); c.textAlign='center'; }
+      const h=g.at; if(h){ const sc=this.scale||1, sx=(h.x-this.camX)*sc, sy=(h.y-(this.camY||0))*sc; c.strokeStyle='#ffd54a'; c.lineWidth=3; c.setLineDash([8,6]); c.beginPath(); c.arc(sx,sy-30*sc,Math.max(26,80*sc),0,7); c.stroke(); c.setLineDash([]); } }
     // 🏳️ thẻ quốc gia (chạm vào quân / cứ điểm nước khác khi không chọn gì)
     const I=this.infoC; if(I&&(this.sel||this.selA||this.menu||this.rallyOpen||this.rallyPick||this.over||performance.now()-I.t>7000)) this.infoC=null;
     if(this.infoC){ const lines=this.natLines(I.ref,I.kind); if(!lines){ this.infoC=null; return; }
@@ -103,11 +125,12 @@ BigWar.prototype.natShort=function(o){ if(o==null||o===this.localFid) return '';
 // ---------- chạm ----------
 { const TS=BigWar.prototype.tapScreen, TP=BigWar.prototype.tap;
   BigWar.prototype.tapScreen=function(sx,sy){ const hit=(r,p=0)=>r&&sx>=r.x-p&&sx<=r.x+r.w+p&&sy>=r.y-p&&sy<=r.y+r.h+p;
-    if(this._genBtns&&!(this.tut&&!this.tut.done)) for(const r of this._genBtns){ if(!hit(r,4)) continue;   /* chạm lệch mép vài điểm ảnh vẫn tính */ const g=r.g; audio.click();
-      if(this.genPick===g){ this.genPick=null; if(g.at) this.jumpTo(g.at.x,g.at.y,1.6); }   /* chạm lần nữa: nhảy tới chỗ tướng đang ở */
-      else { this.genPick=g; this.menu=null; this.sel=null; this.selA=null; this.selG=null; this.infoC=null; }
-      return true; }
-    if(this.genPick&&hit(this._genHint)){ const g=this.genPick; this.genPick=null; if(g.at) this.jumpTo(g.at.x,g.at.y,1.6); return true; }
+    if(this._genBtn&&!(this.tut&&!this.tut.done)){
+      if(hit(this._genBtn,4)){ audio.click(); if(this.genPick){ this.genPick=null; this.genOpen=false; } else { this.genOpen=!this.genOpen; if(this.genOpen){ this.menu=null; this.infoC=null; } } return true; }
+      if(this.genOpen&&this._genPanel){ const P=this._genPanel; for(const q of P.rows){ if(hit(q.find)){ audio.click(); this.genOpen=false; if(q.g.at) this.jumpTo(q.g.at.x,q.g.at.y,1.6); return true; }
+          if(hit(q)){ audio.click(); this.genOpen=false; this.genPick=q.g; this.menu=null; this.sel=null; this.selA=null; this.selG=null; this.infoC=null; return true; } }
+        if(hit(P.box)) return true; this.genOpen=false; return true; } }   /* chạm ra ngoài bảng: đóng bảng */
+    if(this.genPick&&hit(this._genHint)){ this.genPick=null; return true; }
     if(this.infoC&&hit(this._infoBox)){ const r=this.infoC.ref; this.infoC=null; this.jumpTo(r.x,r.y,1.6); return true; }
     return TS.call(this,sx,sy); };
   BigWar.prototype.tap=function(wx,wy){ const F=this.localFid; if(this._asRemote!=null) return TP.call(this,wx,wy);   /* lệnh của người chơi khác (chủ phòng chạy hộ) */
@@ -129,4 +152,4 @@ BigWar.prototype.natShort=function(o){ if(o==null||o===this.localFid) return '';
     if(bA&&(!best||bAd<=bd*1.25+10)) return bA.owner!==F? {ref:bA,kind:'army'} : null;
     return best&&best.owner!==F? {ref:best,kind:'node'} : null; }; }
 // ô HUD mới cho bài kiểm tra bố cục
-{ const HR=BigWar.prototype.hudRects; BigWar.prototype.hudRects=function(){ const R=HR.call(this); (this._genBtns||[]).forEach((r,i)=>R['tướng '+(i+1)]={x:r.x,y:r.y,w:r.w,h:r.h}); if(this._genHint) R['gợi ý giao tướng']=this._genHint; if(this._infoBox) R['thẻ quốc gia']=this._infoBox; return R; }; }
+{ const HR=BigWar.prototype.hudRects; BigWar.prototype.hudRects=function(){ const R=HR.call(this); if(this._genBtn) R['nút tướng']=this._genBtn; if(this._genHint) R['gợi ý giao tướng']=this._genHint; if(this._infoBox) R['thẻ quốc gia']=this._infoBox; return R; }; }

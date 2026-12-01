@@ -59,7 +59,7 @@ for(const [dn,dev] of [...DEVICES, PORTRAIT[1]]){ console.log(dn);
   // vào trận thật với Rome
   await menu(T); await T.ev(()=>{ G.bwCfg={civ:'rome'}; startBigWar(3); __ltm.bw.skipIntro&&__ltm.bw.skipIntro(); }); await p.waitForTimeout(600);
   s=await T.ev(()=>({g:__ltm.bw.gens.map(x=>x.id).join(), notes:(__ltm.bw.notes||[]).map(x=>x.text||x.s||'').join(' | ')}));
-  ok(s.g==='rome.trajan,rome.domitius-corbulo'&&/Trajan & Domitius Corbulo wait at your capital — tap a portrait/.test(s.notes),'chơi Rome: Trajan + Corbulo vào trận, đóng ở kinh đô, có dòng hướng dẫn giao quân');
+  ok(s.g==='rome.trajan,rome.domitius-corbulo'&&/Trajan & Domitius Corbulo wait at your capital — tap 🎖️/.test(s.notes),'chơi Rome: Trajan + Corbulo vào trận, đóng ở kinh đô, có dòng hướng dẫn giao quân');
   const heal=await T.ev(()=>{ const bw=__ltm.bw; const a={owner:0,type:'spear',count:1000,x:300,y:700,food:100,done:false}; const e={owner:1,type:'spear',count:0,x:300,y:700,food:0,done:false}; bw.armies.push(a,e); bw.genAssign(bw.gens[1],a);
     const b2={A:{fid:0,mul:1,es:[{kind:'army',ref:a}]},B:{fid:1,mul:1,es:[{kind:'army',ref:e}]},lostP:400,kind:'field',nodeId:-1,x:300,y:700,ter:'plain',id:777};
     try{ bw.bEnd(b2,b2.A,b2.B); }catch(err){ return 'err '+err.message; } return Math.round(a.count); });

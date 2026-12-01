@@ -376,7 +376,7 @@ function drawDecorPreview(){ const cv=$('decPrev'), c=cv.getContext('2d'), D=dec
 function genState(){ const g=save.gen||(save.gen={own:{},on:{},slot2:0}); if(!g.own) g.own={};
   let ref=0; for(const k of Object.keys(g.own)) if(BW_GEN_BY[k]){ ref+=BW_GEN_BY[k].cost; delete g.own[k]; }   /* tướng chung chung của bản 6.0 → hoàn xu */
   if(!g.on||Array.isArray(g.on)||typeof g.on!=='object') g.on={};
-  for(const c of Object.keys(g.on)) g.on[c]=(Array.isArray(g.on[c])? g.on[c] : []).filter(id=>BW_HERO[id]&&BW_HERO[id].civ===c&&g.own[id]!=null).slice(0,g.slot2? 2 : 1);
+  for(const c of Object.keys(g.on)) g.on[c]=(Array.isArray(g.on[c])? g.on[c] : []).filter(id=>BW_HERO[id]&&BW_HERO[id].civ===c&&g.own[id]!=null).slice(0,BW.genSlots(g));
   if(ref){ save.xu=(save.xu||0)+ref; G.genRefund=(G.genRefund||0)+ref; save.genRefund=(save.genRefund||0)+ref; Save.set(save); } return g; }
 function genPickRow(){ const c0=G.genCiv||save.civ, civ=BW_HEROES_OF[c0]? c0 : 'daiviet', P=genPack(civ), cv=BW_CIV[civ]||{}, im=$('genPickImg'), tx=$('genPickTxt'); if(!im||!tx) return;
   im.innerHTML=P.map(p=>BW_HERO[p.id]? `<img alt="" src="${genPortrait(BW_HERO[p.id],76)}">` : '').join('');
@@ -392,7 +392,7 @@ function genPortrait(H,sz){ const k=H.id+':'+sz; if(GEN_IMG[k]) return GEN_IMG[k
   if(H.legend&&!(art&&art.width)){ x.font=`${Math.round(sz*0.26)}px system-ui`; x.fillText('👑',sz*0.2,sz*0.2); }
   x.strokeStyle=H.legend? '#ffd54a' : '#2a1a12'; x.lineWidth=H.legend? 5 : 3; x.beginPath(); x.arc(sz/2,sz/2,sz/2-2,0,7); x.stroke(); const u=c.toDataURL(); if(!hasArt||(art&&art.width)) GEN_IMG[k]=u; return u; }
 function genCivNow(){ return BW_HEROES_OF[G.genCiv]? G.genCiv : BW_HEROES_OF[save.civ]? save.civ : 'daiviet'; }
-function renderGens(){ refreshXu(); const g=genState(), civ=genCivNow(), on=g.on[civ]||(g.on[civ]=[]), list=$('genList'), MAX=g.slot2? 2 : 1, H=BW_HEROES_OF[civ]; list.innerHTML='';
+function renderGens(){ refreshXu(); const g=genState(), civ=genCivNow(), on=g.on[civ]||(g.on[civ]=[]), list=$('genList'), MAX=BW.genSlots(g), H=BW_HEROES_OF[civ]; list.innerHTML='';
   G.genRefund=0; if(save.genRefund){ const d=document.createElement('div'); d.className='fcard on'; d.dataset.gen='refund'; d.innerHTML=`<div class="fi">🪙</div><div class="fb"><div class="fn">Generals are now real figures from history</div><div class="fd">The generals you recruited before were refunded: <b>🪙 ${save.genRefund} coins</b>. Pick new ones for each civilization below.</div></div>`; list.appendChild(d); delete save.genRefund; Save.set(save); }
   const sel=$('genCiv'); if(sel){ if(!sel.options.length){ const R={asia:'Asia',europe:'Europe',africa:'Africa',americas:'Americas',oceania:'Oceania'};
       for(const r of Object.keys(R)){ const og=document.createElement('optgroup'); og.label=R[r]; for(const c of BW_CIVS.filter(c=>c.reg===r)){ const o=document.createElement('option'); o.value=c.id; og.appendChild(o); } sel.appendChild(og); }
@@ -400,9 +400,10 @@ function renderGens(){ refreshXu(); const g=genState(), civ=genCivNow(), on=g.on
     for(const o of sel.options){ const c=BW_CIV[o.value], L=BW_HEROES_OF[o.value]||[], n=L.filter(h=>g.own[h.id]!=null).length; o.textContent=`${c.icon} ${c.name} — ${n}/${L.length}`; }
     sel.value=civ; }
   $('genSlots').textContent=`${BW_CIV[civ].name}: bringing ${on.length}/${MAX}.`;
-  if(!g.slot2){ const d=document.createElement('div'); d.className='fcard'; d.dataset.gen='slot2'; d.innerHTML=`<div class="fi">🎖️</div><div class="fb"><div class="fn">Second general slot</div><div class="fd">Bring two generals into every battle — both talents work together.</div></div>`;
-    const b=document.createElement('button'); b.className='btn'; b.dataset.genbuy='slot2'; b.innerHTML=`${artIcon('ui:coin','🪙')} ${BW.genSlot2}`; b.disabled=(save.xu||0)<BW.genSlot2;
-    b.onclick=()=>{ if((save.xu||0)<BW.genSlot2) return; save.xu-=BW.genSlot2; g.slot2=1; Save.set(save); audio.fanfare&&audio.fanfare(); achCheck(); renderGens(); }; d.appendChild(b); list.appendChild(d); }
+  if(MAX<BW.genSlotMax){ const nx=MAX+1, cost=BW.genSlotCost[nx], key= nx===2? 'slot2' : 'slot'+nx, d=document.createElement('div'); d.className='fcard'; d.dataset.gen=key;   /* (7.2) mở lần lượt ô 2 → 5 */
+    d.innerHTML=`<div class="fi">🎖️</div><div class="fb"><div class="fn">General slot ${nx} of ${BW.genSlotMax}</div><div class="fd">Bring ${nx} generals into every battle — give each one his own army.</div></div>`;
+    const b=document.createElement('button'); b.className='btn'; b.dataset.genbuy=key; b.innerHTML=`${artIcon('ui:coin','🪙')} ${cost}`; b.disabled=(save.xu||0)<cost;
+    b.onclick=()=>{ if((save.xu||0)<cost) return; save.xu-=cost; g.slots=nx; g.slot2=1; Save.set(save); audio.fanfare&&audio.fanfare(); achCheck(); renderGens(); }; d.appendChild(b); list.appendChild(d); }
   for(const h of H){ const D=BW_GEN_BY[h.skill], own=g.own[h.id]!=null, xp=g.own[h.id]|0, lv=BW.genLevel(xp), isOn=on.includes(h.id), d=document.createElement('div'); d.className='fcard'+(isOn?' on':''); d.dataset.gen=h.id;
     const nx=BW.genXP[lv]||null, p0=BW.genXP[lv-1]||0, bar= own? (nx? Math.round((xp-p0)/(nx-p0)*100) : 100) : 0;
     d.innerHTML=`<img class="gport" src="${genPortrait(h,128)}" alt=""><div class="fb"><div class="fn">${h.name}${own? `<span class="gtag">Lv ${lv}${lv>=5?' · MAX':''}</span>` : (h.legend? '<span class="gtag leg">Legend</span>' : '')}</div><div class="fd ghist">${h.line}</div><div class="fd"><b>${D.icon} ${D.skill}:</b> ${D.desc(D.val(own? lv : 1),own? lv : 1)}${own&&lv<5? ` <span style="opacity:.7">(Lv ${lv+1}: ${D.desc(D.val(lv+1),lv+1)})</span>` : ''}</div>${own? `<div class="gxp"><i style="width:${bar}%"></i></div><div class="fd" style="opacity:.75">XP ${xp}${nx? ' / '+nx : ''}</div>` : ''}</div>`;
