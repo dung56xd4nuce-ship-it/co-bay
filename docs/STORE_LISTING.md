@@ -39,7 +39,7 @@ Game → Strategy
 Strategy, Real-time strategy, Offline, Multiplayer
 
 ## Contact details
-Email: (developer email) · Website: https://github.com/dung56xd4nuce-ship-it/co-bay
+Email: dungntmmo28@gmail.com · Website: https://github.com/dung56xd4nuce-ship-it/co-bay
 
 ## Privacy policy URL
 https://github.com/dung56xd4nuce-ship-it/co-bay/blob/loan-the-meme/docs/PRIVACY_POLICY.md

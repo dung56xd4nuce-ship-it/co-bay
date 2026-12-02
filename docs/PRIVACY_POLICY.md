@@ -2,7 +2,7 @@
 
 **Effective date:** November 28, 2026
 **Developer:** Nguyen Tien Dung ("we", "us")
-**Contact:** [your-email@example.com]
+**Contact:** dungntmmo28@gmail.com
 
 ## Summary
 Loan The Meme is an **offline game** with optional local multiplayer between nearby devices. We do **not** collect, store, transmit, sell, or share any personal data. There are no accounts, no analytics, no advertising SDKs, and no server owned by us.
@@ -38,4 +38,4 @@ The app does **not** request location, camera, microphone, contacts or storage a
 If a future version ever changes these practices (e.g., adds online services), this policy will be updated and the in-store listing will reflect it before release.
 
 ## Contact
-Questions? Email [your-email@example.com].
+Questions? Email dungntmmo28@gmail.com.
