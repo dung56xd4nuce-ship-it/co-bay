@@ -54,14 +54,14 @@ BW._gImg={};
 BW.genImg=function(id){ let im=BW._gImg[id]; if(im) return im.complete&&im.naturalWidth? im : null; const H=typeof BW_HERO!=='undefined'&&BW_HERO[id]; if(!H||typeof genPortrait!=='function') return null;
   im=BW._gImg[id]=new Image(); try{ im.src=genPortrait(H,96); }catch(e){} return im.complete&&im.naturalWidth? im : null; };
 function bwGenBadge(c,x,y,r,ids0,tm){ const more=ids0.length>2? ids0.length-1 : 0, ids= more? ids0.slice(0,1) : ids0;   /* (7.2) quá 2 tướng một chỗ: 1 chân dung + số */
-  if(more){ const cx=x-r*1.85; c.fillStyle='#e8453c'; c.beginPath(); c.arc(cx,y,r*0.8,0,7); c.fill(); c.strokeStyle='#ffd54a'; c.lineWidth=Math.max(2,r*0.14); c.stroke(); c.fillStyle='#fff'; c.font=`800 ${Math.round(r*0.9)}px "Baloo 2",system-ui`; c.textAlign='center'; c.fillText('+'+more,cx,y+r*0.32); }
+  if(more){ const cx=x-r*1.85; c.fillStyle='#e8453c'; c.beginPath(); c.arc(cx,y,r*0.8,0,7); c.fill(); c.strokeStyle='#ffd54a'; c.lineWidth=r*0.12; c.stroke(); c.fillStyle='#fff'; c.font=`800 ${Math.round(r*0.9)}px "Baloo 2",system-ui`; c.textAlign='center'; c.fillText('+'+more,cx,y+r*0.32); }
   ids.forEach((id,i)=>{ const cx=x-i*r*1.3, im=BW.genImg(id), H=BW_HERO[id]||{};
     c.save(); c.globalAlpha=0.35; c.fillStyle='#000'; c.beginPath(); c.arc(cx+2,y+3,r,0,7); c.fill(); c.restore();
     if(im) c.drawImage(im,cx-r,y-r,r*2,r*2); else { c.fillStyle='#3b2a14'; c.beginPath(); c.arc(cx,y,r,0,7); c.fill(); c.font=`${Math.round(r*1.1)}px system-ui`; c.textAlign='center'; c.fillText('🎖️',cx,y+r*0.4); }
-    c.strokeStyle='#ffd54a'; c.lineWidth=Math.max(2,r*0.16); c.beginPath(); c.arc(cx,y,r,0,7); c.stroke(); }); }
+    c.strokeStyle='#ffd54a'; c.lineWidth=r*0.14; c.beginPath(); c.arc(cx,y,r,0,7); c.stroke(); }); }
 { const DA=BigWar.prototype.drawArmy, DN=BigWar.prototype.drawNode;
-  BigWar.prototype.drawArmy=function(c,a,tm){ DA.call(this,c,a,tm); if(a._gl&&a._gl.length&&a.owner===this.localFid){ const r=Math.max(22,16/(this.scale||1)); bwGenBadge(c,a.x-62-r,a.y-34-r,r,a._gl,tm); } };   /* chân dung luôn ≥ 32 điểm ảnh trên màn hình, kể cả khi thu nhỏ bản đồ */
-  BigWar.prototype.drawNode=function(c,n,tm){ DN.call(this,c,n,tm); if(n._gl&&n._gl.length&&n.owner===this.localFid){ const r=Math.max(n.camp? 26 : 22,16/(this.scale||1)); bwGenBadge(c,n.x+(n.camp? 44 : 22)+r,n.y-(n.camp? 66 : 40)-r,r,n._gl,tm); } }; }
+  BigWar.prototype.drawArmy=function(c,a,tm){ DA.call(this,c,a,tm); if(a._gl&&a._gl.length&&a.owner===this.localFid){ const r=15; bwGenBadge(c,a.x-44-r,a.y-30-r,r,a._gl,tm); } };   /* (7.3) chân dung theo tỉ lệ bản đồ: thu nhỏ bản đồ thì nhỏ theo */
+  BigWar.prototype.drawNode=function(c,n,tm){ DN.call(this,c,n,tm); if(n._gl&&n._gl.length&&n.owner===this.localFid){ const r=n.camp? 18 : 15; bwGenBadge(c,n.x+(n.camp? 40 : 22)+r,n.y-(n.camp? 60 : 36)-r,r,n._gl,tm); } }; }
 // ---------- (7.2) NÚT TƯỚNG GỌN: 1 ô 🎖️ cạnh 📣/🎒; chạm mở bảng danh sách tướng (chân dung · tên · đang ở đâu · 📍 tìm) ----------
 function bwClip(c,t,w,wt,fs,mn){ bwFit(c,t,w,wt,fs,mn); if(c.measureText(t).width<=w) return t; let u=t; while(u.length>1&&c.measureText(u+'…').width>w) u=u.slice(0,-1); return u+'…'; }   /* vừa khung: thu nhỏ chữ, vẫn dài thì cắt dấu ba chấm */
 BigWar.prototype.genBarOn=function(){ return !!(this.gens&&this.gens.length&&!this.over&&!this.rallyOpen&&!this.rallyPick&&!this.gearOpen&&!this._retreatBtn&&!(this.tut&&!this.tut.done)); };
