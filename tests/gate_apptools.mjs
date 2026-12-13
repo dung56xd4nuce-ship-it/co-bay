@@ -4,8 +4,9 @@ const SHOT=process.argv.includes('--shot');
 const STORE='https://play.google.com/store/apps/details?id=com.dungnt.loanthememe';
 // ghi lại lời gọi chia sẻ / mở trang / plugin gốc thay vì thật sự mở
 const spyWeb=()=>{ window.__spy=[]; navigator.share=(o)=>{ window.__spy.push(['share',o.text+' '+(o.url||'')]); return Promise.resolve(); }; window.open=(u)=>{ window.__spy.push(['open',u]); return null; }; };
-const spyNative=(plat)=>()=>{ window.__spy=[]; const rec=(m)=>(o)=>{ window.__spy.push([m,(o&&o.text)||'']); return Promise.resolve(); };
-  window.Capacitor={ isNativePlatform:()=>true, getPlatform:()=>plat, Plugins:{ AppTools:{ share:rec('nshare'), rate:rec('nrate'), exit:rec('nexit') } } }; };
+// (chuỗi mã, không phải hàm: addInitScript chỉ chép thân hàm nên biến bên ngoài như plat sẽ mất)
+const spyNative=(plat)=>`(function(){ window.__spy=[]; const rec=(m)=>(o)=>{ window.__spy.push([m,(o&&o.text)||'']); return Promise.resolve(); };
+  window.Capacitor={ isNativePlatform:()=>true, getPlatform:()=>'${plat}', Plugins:{ AppTools:{ share:rec('nshare'), rate:rec('nrate'), exit:rec('nexit') } } }; })();`;
 const back=(T)=>T.ev(()=>window.__ltmBack());
 const browser=await launch();
 for(const [name,dev] of [...DEVICES,...PORTRAIT]){
