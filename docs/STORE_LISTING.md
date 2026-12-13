@@ -1,4 +1,4 @@
-# Google Play listing — Loan The Meme (v7.0)
+# Google Play listing — Loan The Meme (v7.5)
 
 ## App name (max 30)
 Loan The Meme: Chibi War
@@ -7,30 +7,49 @@ Loan The Meme: Chibi War
 Chibi strategy war: fog of war, ambushes, sieges and 8-player Wi-Fi battles.
 
 ## Full description (max 4000)
-Command your chibi legion and unite the realm!
+Command your chibi legion and unite the realm in a real-time strategy war game made for phones!
 
-Loan The Meme is a tap-to-command real-time strategy game made for phones. Pick an army, tap a target, and out-think your rivals.
+Loan The Meme: Chibi War is a tap-to-command RTS (real-time strategy) game with fog of war, ambushes, supply lines and sieges. Pick an army, tap a target and out-think your rivals. Easy to learn in a few minutes, hard to master over hundreds of battles. Play offline, play free, and play with friends on the same Wi-Fi.
 
-⚔️ REAL TACTICS — spears stop cavalry, archers punish infantry, shields block arrows. Terrain changes every fight: cavalry rules the plains, infantry owns forests and mountains.
-🌫️ FOG OF WAR — enemy numbers stay hidden until your scouts reveal them.
-🪤 AMBUSHES — hide armies in forests, valleys and river fords and strike for massive damage.
-🌾 SUPPLY LINES — every army has to eat. Raid granaries, besiege fortresses and starve them out.
-🏰 SIEGES — surround a stronghold to cut its supplies, or storm the walls.
-🚩 RALLY ORDERS — gather your whole realm to one point with a single flag.
+⚔️ REAL TACTICS, NOT JUST BIGGER ARMIES
+Spears stop cavalry, archers punish infantry and shields block arrows. Terrain changes every fight: cavalry rules the open plains, while infantry owns forests and mountains. Rivers can only be crossed at bridges and fords, so every march is a choice.
 
-THREE WAYS TO PLAY
-• 1 vs 1 Campaign — ten stages against a boss that gets smarter every stage.
-• Conquest — start as one tribe among many, win the civil war, then face the great powers.
-• Daily and weekly challenges with coin rewards.
+🌫️ FOG OF WAR AND SCOUTING
+Enemy numbers stay hidden until your scouts reveal them. Send scouts ahead, read the map and decide where to strike before the enemy sees you coming.
 
-🎖️ REAL GENERALS FROM HISTORY — more than 240 commanders across dozens of civilizations, each with a talent that grows as they fight.
-🎒 ARMORY — supplies, forge upgrades and decorations earned by playing.
+🪤 AMBUSHES
+Hide armies in forests, valleys and river fords and strike for massive damage. But an army that has been scouted loses its surprise, so keep moving.
 
-👥 MULTIPLAYER, NO SERVER — 2 to 8 players on the same Wi-Fi or phone hotspot. Create a room, friends join, add computer players, and fight to be the last nation standing. No account and no Internet needed.
+🌾 SUPPLY LINES AND SIEGES
+Every army has to eat. Raid granaries, capture camps and towns, cut the supply roads and starve fortresses out. Surround a stronghold to cut its supplies, or storm the walls when the time is right.
 
-📵 PLAY OFFLINE — no ads, no in-app purchases, no tracking.
+🚩 COMMAND A WHOLE REALM WITH ONE FLAG
+Rally orders gather your armies to one point with a single tap. Merge forces, send reinforcements and retreat to camp when a battle turns against you.
 
-Easy to learn, hard to master. The realm will not unite itself!
+🎮 WAYS TO PLAY
+• 1 vs 1 Campaign: ten stages against a boss that gets smarter every stage.
+• Conquest: start as one tribe among many, win the civil war, then face the great powers on a huge map. Your conquest is saved, so you can close the game and continue later.
+• Daily and weekly challenges with coin rewards and win streaks.
+• A short first-time tutorial teaches the controls step by step.
+
+🎖️ REAL GENERALS FROM HISTORY
+More than 240 historic commanders from dozens of civilizations, each with a hand-drawn chibi portrait and a talent that grows as they fight. Choose your civilization and lead its own famous generals into battle.
+
+🎒 ARMORY AND CAMP DECOR
+Earn Meme Coins by winning battles, then spend them on battle supplies, permanent forge upgrades and decorations for your camp. Everything is earned by playing. Nothing is for sale.
+
+👥 LOCAL MULTIPLAYER, NO SERVER
+2 to 8 players on the same Wi-Fi or phone hotspot. Create a room, friends join, add computer players and fight to be the last nation standing. No account and no Internet needed. Two players can also connect by exchanging a code.
+
+🏆 ACHIEVEMENTS
+Unlock achievements and titles as your empire grows.
+
+📵 PLAY OFFLINE, NO ADS
+No ads, no in-app purchases, no account and no tracking. Your progress is saved only on your device.
+
+If you enjoy strategy games, war games, tactics games, historical battles or chibi art, Loan The Meme is made for you. Like the game? Tap ⭐ on the main menu to rate it, or 📤 to share it with friends.
+
+The realm will not unite itself!
 
 ## Category
 Game → Strategy

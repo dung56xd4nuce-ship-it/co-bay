@@ -1,0 +1,32 @@
+name: Test game (Android + iOS emulators)
+on:
+  push:
+    branches: [loan-the-meme]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install Playwright (Chromium)
+        run: |
+          cd tests
+          npm init -y > /dev/null
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Serve the game
+        run: |
+          python3 -m http.server 8766 -d www > /dev/null 2>&1 &
+          sleep 2
+      - name: Rate / Share / Back button (Pixel 7 + iPhone 14 Pro, landscape + portrait)
+        run: |
+          mkdir -p /tmp/shots
+          cd tests && node gate_apptools.mjs -v --shot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: /tmp/shots
