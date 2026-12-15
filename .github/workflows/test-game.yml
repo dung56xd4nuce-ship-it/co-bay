@@ -1,12 +1,16 @@
 name: Test game (Android + iOS emulators)
 on:
   push:
-    branches: [loan-the-meme]
+    branches: [loan-the-meme, ci-test-7.5]
   workflow_dispatch:
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [gate_apptools, gate_flows, gate_touch, gate_tut, audit_screens, gate_camp, gate_conq, gate_gear, gate_monkey]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,16 +21,19 @@ jobs:
           npm init -y > /dev/null
           npm install --no-save playwright@1.63.0
           npx playwright install --with-deps chromium
-      - name: Serve the game
+      - name: Serve the game (v7.5 build)
         run: |
           python3 -m http.server 8766 -d www > /dev/null 2>&1 &
           sleep 2
-      - name: Rate / Share / Back button (Pixel 7 + iPhone 14 Pro, landscape + portrait)
+      - name: Player test ${{ matrix.gate }} (Pixel 7 + iPhone 14 Pro)
+        timeout-minutes: 20
         run: |
           mkdir -p /tmp/shots
-          cd tests && node gate_apptools.mjs -v --shot
+          cd tests
+          if [ "${{ matrix.gate }}" = "gate_tut" ]; then node ${{ matrix.gate }}.mjs -v --shot; else NODE_OPTIONS="--import ./_preload.mjs" node ${{ matrix.gate }}.mjs -v --shot; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshots
+          name: shots-${{ matrix.gate }}
           path: /tmp/shots
+          if-no-files-found: ignore
