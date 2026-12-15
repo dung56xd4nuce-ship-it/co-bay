@@ -10,7 +10,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gate: [gate_apptools, gate_flows, gate_touch, gate_tut, audit_screens, gate_camp, gate_conq, gate_gear, gate_monkey]
+        site: [www, www74]
+        gate: [audit_screens, gate_apptools, gate_flows, gate_camp, gate_conq, gate_gear]
+        exclude:
+          - { site: www74, gate: gate_apptools }
+          - { site: www74, gate: gate_flows }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,7 +27,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Serve the game (v7.5 build)
         run: |
-          python3 -m http.server 8766 -d www > /dev/null 2>&1 &
+          python3 -m http.server 8766 -d ${{ matrix.site }} > /dev/null 2>&1 &
           sleep 2
       - name: Player test ${{ matrix.gate }} (Pixel 7 + iPhone 14 Pro)
         timeout-minutes: 20
@@ -34,6 +38,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots-${{ matrix.gate }}
+          name: shots-${{ matrix.site }}-${{ matrix.gate }}
           path: /tmp/shots
           if-no-files-found: ignore

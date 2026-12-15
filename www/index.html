@@ -101,9 +101,10 @@ img.aic{width:1.2em;height:1.2em;vertical-align:-0.22em;object-fit:contain}
 .sndBtn.off .ic{filter:grayscale(1);opacity:.45}
 .sndCorner{position:absolute;left:calc(10px + var(--safe-l));bottom:calc(8px + max(var(--safe-b), var(--rot-h, 0px)));width:48px;height:48px;padding:0!important;border-radius:50%;font-size:22px!important;display:flex;align-items:center;justify-content:center;z-index:3}
 .sndCorner .ic img{width:30px;height:30px}
-.rateCorner,.shareCorner{position:absolute;bottom:calc(8px + max(var(--safe-b), var(--rot-h, 0px)));width:48px;height:48px;padding:0!important;border-radius:50%;font-size:22px!important;display:flex;align-items:center;justify-content:center;z-index:3}
-.rateCorner{left:calc(66px + var(--safe-l));background:linear-gradient(#fff4c9,#ffd36b)}
-.shareCorner{left:calc(122px + var(--safe-l));background:linear-gradient(#d9f7ff,#5cc8ff)}
+/* (7.5.1) ⭐ góc trên-trái (đối xứng 🏆), 📤 góc dưới-phải (đối xứng 🔊): hai góc luôn trống, không đè hàng nút giữa trên máy nhỏ */
+.rateCorner,.shareCorner{position:absolute;width:48px;height:48px;padding:0!important;border-radius:50%;font-size:22px!important;display:flex;align-items:center;justify-content:center;z-index:3}
+.rateCorner{left:calc(10px + var(--safe-l));top:calc(10px + var(--safe-t));background:linear-gradient(#fff4c9,#ffd36b)}
+.shareCorner{right:calc(10px + var(--safe-r));bottom:calc(8px + max(var(--safe-b), var(--rot-h, 0px)));background:linear-gradient(#d9f7ff,#5cc8ff)}
 .achCorner{position:absolute;right:calc(10px + var(--safe-r));top:calc(10px + var(--safe-t));width:52px;height:52px;padding:0!important;border-radius:50%;font-size:26px!important;display:flex;align-items:center;justify-content:center;z-index:3;background:linear-gradient(#ffe7b0,#ffb54a)}.achbadge{position:absolute;right:-4px;bottom:-4px;font-size:11px;font-weight:900;background:#2a1a12;color:#ffd54a;border-radius:9px;padding:1px 5px;line-height:1.3}.achbadge:empty{display:none}
 .sndCorner.off::after{content:'';position:absolute;left:7px;right:7px;top:calc(50% - 2.5px);height:5px;background:#e23b3b;border-radius:3px;transform:rotate(-38deg);box-shadow:0 0 0 2px #2a1a12}
 .flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
@@ -288,7 +289,7 @@ img.aic{width:1.2em;height:1.2em;vertical-align:-0.22em;object-fit:contain}
     <button class="btn sndBtn sndCorner" id="bMSound" aria-label="Sound on/off"><span class="ic" data-art="ui:sound">🔊</span></button>
     <button class="btn rateCorner" id="bRate" aria-label="Rate this game">⭐</button>
     <button class="btn shareCorner" id="bShare" aria-label="Share this game">📤</button>
-    <div id="ver" style="position:absolute;right:calc(10px + var(--safe-r));bottom:calc(6px + var(--safe-b));font-size:12px;font-weight:700;opacity:.6;pointer-events:none">v7.5</div>
+    <div id="ver" style="position:absolute;right:calc(64px + var(--safe-r));bottom:calc(8px + max(var(--safe-b), var(--rot-h, 0px)));font-size:12px;font-weight:700;opacity:.6;pointer-events:none">v7.5</div>
   </div>
   <div id="gear" class="screen hidden"><div class="card wide"><div class="fhead"><h2>🎒 Supplies</h2><div class="coinbar"><span class="ic" data-art="ui:coin">🪙</span> <b class="xu">0</b> Coins</div></div>
     <div class="civtabs armtabs"><button class="btn on" disabled>🎒 Supplies</button><button class="btn" id="bToForge"><span class="ic" data-art="ui:forge">⚒️</span> Forge</button><button class="btn" id="bToDecor">🏮 Decor</button><button class="btn" data-armtab="gens">🎖️ Generals</button></div>
