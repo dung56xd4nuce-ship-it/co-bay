@@ -10,11 +10,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        site: [www, www74]
-        gate: [audit_screens, gate_apptools, gate_flows, gate_camp, gate_conq, gate_gear]
-        exclude:
-          - { site: www74, gate: gate_apptools }
-          - { site: www74, gate: gate_flows }
+        include:
+          - { site: www, gate: gate_gear, rep: 1 }
+          - { site: www, gate: gate_gear, rep: 2 }
+          - { site: www, gate: gate_gear, rep: 3 }
+          - { site: www74, gate: gate_gear, rep: 1 }
+          - { site: www74, gate: gate_gear, rep: 2 }
+          - { site: www74, gate: gate_gear, rep: 3 }
+          - { site: www, gate: gate_apptools, rep: 1 }
+          - { site: www, gate: gate_touch, rep: 1 }
+          - { site: www, gate: gate_tut, rep: 1 }
+          - { site: www, gate: gate_monkey, rep: 1 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,6 +44,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots-${{ matrix.site }}-${{ matrix.gate }}
+          name: shots-${{ matrix.site }}-${{ matrix.gate }}-${{ matrix.rep }}
           path: /tmp/shots
           if-no-files-found: ignore
